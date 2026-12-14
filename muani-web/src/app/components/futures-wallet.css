@@ -1,0 +1,72 @@
+/* Bitget Futures Wallet layout; Muani theme and controls. */
+.fw-wallet { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-content: start; }
+.fw-mobile-head, .fw-mobile-assets, .fw-title > p { display: none; }
+.fw-heading { position: relative; display: flex; align-items: center; width: fit-content; min-height: 48px; font-size: 20px; font-weight: 600; line-height: 28px; }
+.fw-heading::after { content: ""; position: absolute; inset: auto 0 0; width: 16px; height: 3px; margin-inline: auto; border-radius: 2px; background: currentColor; }
+@media (forced-colors: active) { .fw-heading::after { background: CanvasText; forced-color-adjust: none; } }
+.fw-actions { grid-column: 2; grid-row: 1; align-items: center; }
+.fw-summary, .fw-assets { grid-column: 1 / -1; }
+.fw-summary { min-height: 314px; margin-top: 12px; padding: 32px; overflow-wrap: anywhere; }
+.fw-summary .asset-eye { margin-block: -10px; }
+.fw-value.asset-value { margin-top: 8px; font-size: 40px; line-height: 52px; font-variant-numeric: tabular-nums; }
+.fw-estimate, .fw-coin small { display: block; color: var(--muted-foreground); font-size: 12px; font-weight: 400; }
+.fw-summary > .fw-estimate { margin-top: 4px; font-size: 14px; }
+.fw-mode { margin-top: 16px; color: var(--muted-foreground); }
+.fw-mode:empty { display: none; }
+.fw-notice { margin-top: 8px; color: var(--muted-foreground); }
+.fw-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 32px; }
+.fw-stats dt { color: var(--muted-foreground); }
+.fw-stats dd { margin-block: 4px; font-size: 20px; font-weight: 600; line-height: 26px; font-variant-numeric: tabular-nums; }
+.fw-assets { margin-top: 24px; padding: 24px 32px; }
+.fw-assets-head { min-height: 48px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.fw-assets-head h2 { font-size: 16px; font-weight: 600; }
+.fw-wallet :is(.fw-assets-head, thead) small { color: var(--muted-foreground); font-size: 12px; font-weight: 400; }
+.fw-table-scroll { min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+.fw-table { width: 100%; min-width: 1040px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; text-align: left; }
+.fw-table :is(th, td) { padding: 0 12px; }
+.fw-table thead th { height: 56px; background: var(--color-006); color: var(--muted-foreground); font-weight: 500; }
+.fw-table tbody :is(th, td) { height: 80px; border-bottom: 1px solid var(--border); }
+.fw-table :is(th, td):last-child { position: sticky; inset-inline-end: 0; width: 100px; text-align: end; box-shadow: -1px 0 var(--border); }
+.fw-table tbody td:last-child { background: var(--background); }
+.fw-table a { display: block; width: fit-content; margin-inline-start: auto; padding-block: 4px; color: var(--primary); }
+.fw-table a:hover { text-decoration: underline; }
+.fw-coin { display: flex; align-items: center; gap: 8px; }
+.fw-coin strong { font-weight: 600; }
+.fw-coin .fw-usdt { background: #137f69; color: #fff; font-size: 16px; }
+.fw-secondary { margin-top: 16px; }
+
+@media (max-width: 916px) {
+  .asset-futures-wallet > .asset-sidebar { display: none; }
+  .asset-futures-wallet .asset-main:has(.fw-wallet) { padding-top: 0; }
+  .fw-wallet { display: flex; flex-direction: column; }
+  .fw-mobile-head { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: 62px minmax(49px, auto); align-items: center; column-gap: 8px; }
+  .fw-mobile-head > a { display: grid; place-items: center; min-height: 44px; border-radius: 8px; font-size: 26px; }
+  .fw-mobile-head > a:hover { background: var(--color-005); }
+  .fw-mobile-head > strong { font-size: 16px; font-weight: 600; }
+  .fw-mobile-head .fw-search { grid-column: 1 / -1; width: 100%; min-height: 44px; }
+  .fw-search input { font-size: 16px; }
+  .fw-title > p { display: block; margin-top: 8px; font-size: 18px; font-weight: 600; line-height: 28px; }
+  .fw-heading { font-size: 16px; }
+  .fw-wallet .fw-summary { min-height: 0; margin-top: 20px; padding: 0; border: 0; }
+  .fw-summary .asset-summary-label { font-size: 14px; }
+  .fw-value.asset-value { font-size: 32px; line-height: 36px; }
+  .fw-value.asset-value small { font-size: 14px; }
+  .fw-stats dt { font-size: 12px; }
+  .fw-stats dd { font-size: 16px; line-height: 20px; }
+  .fw-actions { margin-top: 25px; }
+  .fw-actions a { flex: 1; min-height: 44px; }
+  .fw-actions a:first-child { background: var(--foreground); color: var(--background); }
+  .fw-actions a:first-child:hover { background: color-mix(in srgb, var(--foreground) 90%, var(--background)); }
+  .fw-wallet .fw-assets { margin-top: 21px; padding: 14px 0 0; border: 0; border-radius: 0; border-top: 1px solid var(--border); }
+  .fw-assets-head { display: grid; gap: 4px; }
+  .fw-table-scroll { display: none; }
+  .fw-mobile-assets { display: block; }
+  .fw-mobile-assets li { padding: 13px 0; border-top: 1px solid var(--border); }
+  .fw-mobile-assets h3 { font-size: 16px; }
+  .fw-mobile-assets .asset-coin { width: 24px; height: 24px; }
+  .fw-mobile-assets dl { margin: 8px 0 0 32px; }
+  .fw-mobile-assets dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 8px; min-height: 26px; }
+  .fw-mobile-assets dt { color: var(--muted-foreground); font-size: 12px; }
+  .fw-mobile-assets dd { text-align: end; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .fw-secondary .asset-action { min-height: 44px; }
+}

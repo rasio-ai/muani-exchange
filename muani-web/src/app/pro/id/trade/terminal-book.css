@@ -1,0 +1,75 @@
+.terminal-book {
+  --book-muted: var(--terminal-muted, var(--muted-foreground));
+  position: relative;
+  min-width: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.terminal-book :where(button, select, [tabindex]):focus-visible { outline: 2px solid var(--terminal-focus, var(--primary)); outline-offset: -2px; }
+.terminal-book .terminal-tabs { min-height: 40px; display: flex; align-items: stretch; gap: 16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.terminal-book .terminal-tabs button { position: relative; flex-shrink: 0; color: var(--book-muted); font-size: 14px; font-weight: 600; text-align: center; }
+.terminal-book .terminal-tabs button:is(:hover, [aria-pressed="true"]) { color: var(--foreground); }
+.terminal-book .terminal-tabs button[aria-pressed="true"]::after { content: ""; position: absolute; left: 50%; bottom: 0; translate: -50%; width: 16px; height: 3px; border-radius: 2px; background: currentColor; }
+.terminal-book .terminal-book-view { display: none; }
+.terminal-book-tools { height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+.terminal-book-tools > div { display: flex; gap: 8px; }
+.terminal-book-tools button { display: grid; place-items: center; width: 23px; height: 24px; border-radius: 3px; color: var(--book-muted); }
+.terminal-book-tools button:is(:hover, [aria-pressed="true"]) { background: var(--terminal-book-selected, var(--color-005)); color: var(--foreground); }
+.terminal-book :is(.terminal-level, .terminal-book-head) { display: grid; width: 100%; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; gap: 5px; padding-inline: 16px; text-align: right; white-space: nowrap; }
+.terminal-book[data-currency="IDR"] :is(.terminal-level, .terminal-book-head) { grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); }
+.terminal-book :is(.terminal-level, .terminal-book-head) > :first-child { text-align: left; }
+.terminal-book :is(.terminal-level, .terminal-book-head) > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.terminal-book-head { min-height: 24px; color: var(--book-muted); }
+.terminal-level { min-height: 20px; background-repeat: no-repeat; background-position: right 16px center; }
+button.terminal-level:hover { background-color: var(--color-005); }
+.terminal-levels.ask .terminal-level { background-image: linear-gradient(var(--color-007), var(--color-007)); }
+.terminal-levels.bid .terminal-level { background-image: linear-gradient(var(--color-008), var(--color-008)); }
+.terminal-mark { display: flex; align-items: center; gap: 8px; padding: 0 16px; min-height: 32px; }
+.terminal-mark strong { font-size: 20px; font-weight: 700; }
+.terminal-mark small { color: var(--book-muted); font-size: 12px; }
+.terminal-empty { padding: 16px 12px; color: var(--book-muted); }
+.terminal-trades { max-height: 480px; overflow: auto; }
+
+@media (width > 916px) {
+  .terminal-book :is(.terminal-book-head, .terminal-level, .terminal-mark, .terminal-empty) { font-family: var(--font-body), sans-serif; }
+  .terminal-book :is(.terminal-book-head, .terminal-level) { font-size: 10px; line-height: 14px; }
+  .terminal-book-head { min-height: 22px; }
+  .terminal-book-head i { font-style: normal; }
+  .terminal-level { min-height: 18px; background-position: right center; }
+  .terminal-level > :first-child { font-weight: 600; }
+  .terminal-levels .terminal-level { border-bottom: 1px solid var(--color-005); background-clip: padding-box; }
+  .terminal-mark { min-height: 30px; gap: 6px; }
+  .terminal-mark strong { font-size: 16px; line-height: 24px; font-weight: 600; }
+  .terminal-mark small { font-size: 11px; line-height: 14px; }
+  .terminal-empty { padding: 8px 16px; }
+}
+
+@media (width <= 916px) {
+  .terminal-book { display: flex; flex-direction: column; padding: 0 16px 0 10px; }
+  .terminal-book :is(.terminal-tabs, .terminal-book-tools) { display: none; }
+  .terminal-book .terminal-book-view { --picker-height: 44px; --picker-radius: 8px; --picker-font: 12px; --picker-indent: 8px; --picker-end: 6px; --picker-icon: 14px; display: flex; margin-bottom: 6px; border-color: var(--terminal-line, var(--border)); background-color: var(--color-006); -webkit-tap-highlight-color: transparent; }
+  .terminal-book .terminal-book-view:open { background-color: var(--header-selected); }
+  .terminal-book :is(.terminal-level, .terminal-book-head) { padding-inline: 0; font-size: 11px; gap: 2px; }
+  .terminal-level { background-position: right center; }
+  .terminal-book[data-currency="USDT"] {
+    & :is(.terminal-level, .terminal-book-head) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & .terminal-book-head { min-height: 37px; align-items: start; line-height: 15px; }
+    & .terminal-book-head i { display: block; }
+    & :is(.terminal-level, .terminal-book-head) > :nth-child(3) { display: none; }
+    &[data-tape="true"] :is(.terminal-level, .terminal-book-head) > :nth-child(2) { grid-column: 2; grid-row: 1; padding-bottom: 13px; }
+    &[data-tape="true"] :is(.terminal-level, .terminal-book-head) > :nth-child(3) { display: block; grid-column: 2; grid-row: 1; align-self: end; color: var(--book-muted); font-size: 10px; }
+    &[data-tape="true"] .terminal-book-head > :nth-child(2) { padding-bottom: 0; }
+    &[data-tape="true"] .terminal-level { min-height: 30px; }
+  }
+  .terminal-book[data-currency="IDR"] {
+    & { padding-block: 8px; }
+    & .terminal-book-head i { font-style: normal; }
+  }
+  .terminal-book:is([data-currency="USDT"], [data-side="both"]) :is(.terminal-levels.ask .terminal-level:nth-last-child(n+7), .terminal-levels.bid .terminal-level:nth-child(n+7)) { display: none; }
+  .terminal-mark { justify-content: center; flex-direction: column; gap: 0; min-height: 36px; padding: 0; }
+  .terminal-book[data-currency="USDT"] .terminal-mark { min-height: 54px; }
+  .terminal-mark strong { font-size: 17px; }
+  .terminal-mark small { border-bottom: 1px dotted var(--book-muted); white-space: nowrap; }
+  .terminal-trades { max-height: 300px; }
+}
+@media (width <= 380px) { .terminal-book { padding-inline: 8px; } }

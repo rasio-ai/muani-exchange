@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="48" y1="35" x2="202" y2="286" gradientUnits="userSpaceOnUse"><stop stop-color="#c8d8e0"/><stop offset=".2" stop-color="#465761"/><stop offset=".43" stop-color="#182127"/><stop offset=".65" stop-color="#495f6b"/><stop offset=".87" stop-color="#182127"/><stop offset="1" stop-color="#bfccd4"/></linearGradient>
+    <linearGradient id="edge" x1="70" y1="35" x2="159" y2="282" gradientUnits="userSpaceOnUse"><stop stop-color="#beced7"/><stop offset=".26" stop-color="#798a9d"/><stop offset=".51" stop-color="#e8f5fc"/><stop offset=".7" stop-color="#586c92"/><stop offset=".91" stop-color="#9dc0da"/><stop offset="1" stop-color="#d4e7e8"/></linearGradient>
+    <linearGradient id="metal" x1="159" y1="114" x2="252" y2="4" gradientUnits="userSpaceOnUse"><stop stop-color="#d9e1e4"/><stop offset=".24" stop-color="#8b979f"/><stop offset=".53" stop-color="#343e46"/><stop offset=".76" stop-color="#586469"/><stop offset="1" stop-color="#7d8b93"/></linearGradient>
+    <linearGradient id="coin" x1="-42" y1="3" x2="39" y2="-24" gradientUnits="userSpaceOnUse"><stop stop-color="#8fcbff"/><stop offset=".64" stop-color="#328fff"/><stop offset="1" stop-color="#064790"/></linearGradient>
+  </defs>
+  <circle cx="154" cy="150" r="20" fill="#f4f5f7"/>
+  <path d="m192 61 21-13 63 127-11 12-13 1z" fill="#181d21" stroke="#393f45"/>
+  <path d="m193 62 20-14 10 21-18 14z" fill="#1866af" stroke="#65b3f4"/>
+  <path d="M128 128c22-50 76-97 145-106l2 5c-53 18-103 61-139 106Z" fill="url(#metal)"/>
+  <path d="M129 126c28-47 77-85 144-102" stroke="#9fabb2" stroke-opacity=".72"/>
+  <path d="m54 99 18-65 20 4 35 36 28 86-19 93-21 29-26-11-22-56Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5"/>
+  <path d="m72 34 20 4 12 53zm-18 65 18-65 1 90zm19 25 21 23 24 83-19-20z" fill="#d1dee5" opacity=".68"/>
+  <path d="m92 38 35 36 28 86-35-37-16-32Z" fill="#27373f"/>
+  <path d="m73 124 19-86 12 53 15 32-11 40-13-16z" fill="#405868"/>
+  <path d="m108 163 11-40 36 37-26 74-11-4zm10 67 11 4 7 19-21 29-8-24Z" fill="#344651"/>
+  <path d="M69 148l21 113 25 21 21-29 19-93m-83-126 32 57 15 32m-27-85 35 36 14 46" stroke="url(#edge)" stroke-opacity=".85"/>
+  <path d="m144 258 28-73 44-54 25-9 16 16-10 48-34 64-36 31-17 1Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.4"/>
+  <path d="m172 185 44-54 25-9-41 37zm-28 73 34-30 69-42-34 64-36 31z" fill="#334955"/>
+  <path d="m172 185 28-26-22 69-34 30zm28-26 41-37 16 16-55 64-24 26z" fill="#aec6d2" opacity=".62"/>
+  <path d="m178 228 24-26 55-64-10 48-48 46-22 49-17 1z" fill="#354954"/>
+  <path d="m160 282 18-54 22-69 41-37m-28 128-36 31-17 1-16-24 28-73 44-54m-17 101 48-46 10-48" stroke="url(#edge)" stroke-opacity=".9"/>
+  <path d="m96 72 8 19 15-1-11-10zM61 101l11 24-9-5zm52 159 2 22-15-12zm93-91 22-20 12-10-14 20zm-29 112 21-25 20-14-13 19z" fill="#b9e7ff"/>
+  <path d="m155 262 18 8 10-13-8 20m55-130 11-16 8 2m-156-85 5 9 6 5" stroke="#e9ca8a" stroke-opacity=".8"/>
+  <g transform="translate(75 224) rotate(38)">
+    <ellipse cx="5" cy="5" rx="34" ry="51" fill="#08457e"/>
+    <ellipse rx="34" ry="51" fill="url(#coin)" stroke="#94d3ff"/>
+    <ellipse rx="29" ry="45" stroke="#125296" stroke-opacity=".55"/>
+    <path d="M0-25 6-7l15 7L6 7 0 25-6 7-21 0-6-7z" fill="#103a64"/>
+    <path d="M0-25 6-7l15 7H0z" fill="#1c5286"/>
+  </g>
+</svg>

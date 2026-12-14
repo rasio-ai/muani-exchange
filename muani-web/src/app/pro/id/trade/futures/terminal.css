@@ -1,0 +1,151 @@
+@import "../terminal-market.css";
+
+/* Bitget layout/control colors, Muani's shared page background in both themes. */
+body:has(> [data-futures-route]) > header { box-shadow: inset 0 -1px #242629; }
+:root[data-theme="light"] body:has(> [data-futures-route]) > header { box-shadow: inset 0 -1px var(--border); }
+
+/* Capture the shared Spot colors before the terminal overrides them. */
+[data-futures-route] {
+  --chart-ink: var(--foreground);
+  --chart-muted: var(--muted-foreground);
+  --chart-active: var(--primary);
+  --chart-line: var(--border);
+  --chart-up: var(--accent);
+  --chart-down: var(--color-004);
+}
+
+:root:not([data-theme="light"]) .muani-futures-terminal {
+  --foreground: #f4f5f7;
+  --primary: #00c8d6;
+  --accent: #26c99b;
+  --border: #242629;
+  --muted: #57585c;
+  --muted-foreground: #8e8e92;
+  --color-004: #fa554b;
+  --color-005: #252629;
+  --color-006: #1f2023;
+  --color-007: #401d1d80;
+  --color-008: #12493b80;
+  --color-011: #38393d;
+  --color-013: #ffa653;
+  --header-panel: #17181a;
+  --header-hover: #1f2023;
+  --header-selected: #252629;
+  --terminal-muted: #9b9da1;
+  --terminal-focus: #00e1f0;
+  --terminal-phone-line: #111214;
+  --terminal-book-selected: #2b2c30;
+}
+@font-face { font-family: Pulse; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/rasio/fonts/6f218cde0ae2.woff2") format("woff2"); }
+@font-face { font-family: Pulse; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/rasio/fonts/673595892210.woff2") format("woff2"); }
+@font-face { font-family: Pulse; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/rasio/fonts/74c1759f5e44.woff2") format("woff2"); }
+@font-face { font-family: Pulse; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/rasio/fonts/074d7d8044b2.woff2") format("woff2"); }
+
+.muani-futures-terminal {
+  --terminal-line: var(--border);
+  --terminal-muted: var(--muted-foreground);
+  --terminal-focus: var(--primary);
+  min-width: 0;
+  scroll-margin-top: 56px;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Pulse, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+
+  & :where(a, button, select, [tabindex="0"]):focus-visible { outline: 2px solid var(--terminal-focus); outline-offset: -2px; }
+  & .demo-workspace { --demo-column: 299px; min-width: 0; }
+  & .demo-workspace__grid {
+    position: relative;
+    display: grid;
+    gap: 1px;
+    background: var(--terminal-line);
+    --terminal-workspace-height: 600px;
+    grid-template: "market market order" auto "chart book order" var(--terminal-workspace-height) "positions positions order" minmax(220px, auto)
+      / minmax(0, 1fr) min(32%, calc(var(--demo-column) * var(--demo-book-scale))) min(32%, calc(var(--demo-column) * var(--demo-order-scale)));
+  }
+  & [data-editing] .demo-workspace__grid { grid-template-rows: auto auto var(--terminal-workspace-height) minmax(220px, auto); grid-template-areas: "market market market" "toolbar toolbar toolbar" "chart book order" "positions positions order"; }
+  & .demo-workspace__panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--background); }
+  & .demo-workspace__content { flex: 1; min-width: 0; min-height: 0; }
+  & [data-slot="market"] { grid-area: market; }
+  & [data-slot="chart"] { grid-area: chart; }
+  & [data-slot="book"] { grid-area: book; }
+  & [data-slot="order"] { grid-area: order; }
+  & [data-slot="positions"] { grid-area: positions; }
+  & :is([data-slot="chart"], [data-slot="book"]) > .demo-workspace__content { overflow: auto; scrollbar-width: thin; }
+  & :is(.demo-workspace__toolbar, .demo-workspace__moves, .demo-workspace__sizes, .demo-workspace__views), & .demo-workspace__sizes label { display: flex; align-items: center; gap: 6px; }
+  & .demo-workspace__toolbar { grid-area: toolbar; flex-wrap: wrap; justify-content: flex-end; padding: 4px 8px; background: var(--background); }
+  & :is(.demo-workspace__toolbar, .demo-workspace__moves) button { min-height: 36px; border: 1px solid var(--terminal-line); border-radius: 6px; padding: 2px 8px; text-align: center; font-size: 12px; }
+  & :is(.demo-workspace__toolbar, .demo-workspace__moves) button:hover { background: var(--color-005); }
+  & .demo-workspace__edit { display: inline-flex; align-items: center; gap: 4px; }
+  & .demo-workspace:not([data-editing]) .demo-workspace__toolbar { position: absolute; top: 7px; right: 6px; z-index: 5; padding: 0; background: transparent; }
+  & .demo-workspace:not([data-editing]) .demo-workspace__edit { display: grid; place-items: center; width: 26px; height: 26px; min-height: 26px; border: 0; padding: 0; background: transparent; color: var(--terminal-muted); }
+  & .demo-workspace:not([data-editing]) .demo-workspace__edit:hover { background: var(--color-005); color: var(--foreground); }
+  & .demo-workspace:not([data-editing]) .demo-workspace__edit > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .demo-workspace__moves { flex-wrap: wrap; padding: 4px 6px; background: var(--color-005); border-bottom: 1px solid var(--terminal-line); }
+  & .demo-workspace__moves button[aria-disabled="true"] { cursor: default; opacity: .55; }
+  & .demo-workspace__grab { flex: 1; font-size: 12px; font-weight: 600; cursor: grab; }
+  & .demo-workspace__panel[data-drop-target] { outline: 2px solid var(--primary); outline-offset: -2px; }
+  & .demo-workspace__sizes { flex-wrap: wrap; gap: 12px; font-size: 12px; }
+  & .demo-workspace__sizes input { width: 110px; accent-color: var(--primary); }
+  & :is(.demo-workspace__views, .demo-workspace__edit-mobile, .terminal-phone-top, .terminal-phone-nav), & .terminal-pair > small { display: none; }
+
+  & .terminal-preferences { flex: none; }
+
+  & .terminal-chart {
+    --foreground: var(--chart-ink);
+    --muted-foreground: var(--chart-muted);
+    --primary: var(--chart-active);
+    --border: var(--chart-line);
+    --accent: var(--chart-up);
+    --color-004: var(--chart-down);
+    --terminal-focus: var(--chart-active);
+    width: 100%; height: 100%; min-width: 0; min-height: 0; display: flex; flex-direction: column;
+  }
+  & .terminal-chart-frame { position: relative; flex: 1; min-height: 0; }
+}
+
+@media (width > 916px) {
+  .muani-futures-terminal [data-panel="book"] > .demo-workspace__content { overflow: auto; scrollbar-width: thin; }
+}
+
+@media (min-width: 1681px) { .muani-futures-terminal .demo-workspace { --demo-column: 360px; } }
+@media (max-width: 916px) {
+  .muani-futures-terminal {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    & .demo-workspace .demo-workspace__grid { gap: 0; background: var(--background); grid-template: "market market" auto "order book" auto "positions positions" auto / minmax(0,58fr) minmax(0,42fr); }
+    & .demo-workspace[data-view="chart"] .demo-workspace__grid { grid-template-areas: "market market" "chart chart" "positions positions"; }
+    & .demo-workspace[data-editing] .demo-workspace__grid { grid-template: "market market" auto "toolbar toolbar" auto "order book" auto "positions positions" auto / minmax(0,58fr) minmax(0,42fr); }
+    & .demo-workspace[data-editing][data-view="chart"] .demo-workspace__grid { grid-template-areas: "market market" "toolbar toolbar" "chart chart" "positions positions"; }
+    & :is([data-view="trade"] [data-panel="chart"], [data-view="chart"] :is([data-panel="book"], [data-panel="order"])),
+    & :is(.demo-workspace__sizes, .demo-workspace__edit-desktop),
+    & .terminal-quote, & .terminal-pair-trigger :is(img, .market-picker-trigger-star) { display: none; }
+    & [data-panel="positions"] { margin-top: 30px; }
+    & .demo-workspace:not([data-editing]) .demo-workspace__toolbar { top: 0; right: 12px; }
+    & .demo-workspace:not([data-editing]) .demo-workspace__edit { position: absolute; top: 0; right: 0; width: 44px; height: 44px; }
+    & .demo-workspace__edit-mobile { display: block; }
+    & .demo-workspace__views { display: flex; gap: 0; margin: 55px 40px 0 0; padding: 2px; border-radius: 8px; background: var(--color-005); }
+    & .demo-workspace[data-editing] .demo-workspace__views { margin: 0 auto 0 0; }
+    & .demo-workspace__views button { min-height: 26px; padding-inline: 12px; border: 0; }
+    & .demo-workspace__views button[aria-pressed="true"] { background: var(--color-011); color: var(--foreground); font-weight: 600; }
+    & .demo-workspace__moves button { min-height: 44px; min-width: 44px; }
+    & .terminal-phone-top { display: flex; align-items: center; gap: 16px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--terminal-phone-line, var(--terminal-line)); color: var(--terminal-muted); font-size: 18px; font-weight: 600; }
+    & .terminal-phone-top strong { color: var(--foreground); }
+    & .terminal-phone-top a { display: flex; align-items: center; min-height: 44px; }
+    & .terminal-market { height: 61px; align-items: center; gap: 6px; padding-inline: 16px 8px; }
+    & .terminal-pair { display: block; line-height: 20px; }
+    & .terminal-pair-trigger { min-height: 24px; }
+    & .terminal-pair > small { display: block; color: var(--foreground); font-size: 12px; font-weight: 600; }
+    & .terminal-last { display: none; }
+    & .terminal-preferences { margin-inline-start: auto; width: 36px; min-height: 36px; }
+    & .terminal-chart { height: auto; }
+    & .terminal-chart-frame { flex: none; height: clamp(280px, 71vw, 548px); }
+    & .terminal-chart-frame:has(.spot-tv-reference) { min-height: 360px; }
+    & .terminal-phone-nav { position: fixed; inset: auto 0 0; z-index: 20; display: flex; align-items: flex-start; justify-content: space-around; min-height: 80px; padding: 10px 0 calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--terminal-line); background: var(--background); }
+    & .terminal-phone-nav a { display: grid; flex: 1; justify-items: center; align-content: start; gap: 3px; min-height: 44px; color: var(--terminal-muted); font-size: 10px; line-height: 14px; }
+    & .terminal-phone-nav a[aria-current] { color: var(--foreground); font-weight: 600; }
+    & .terminal-phone-nav a:active { color: var(--primary); }
+  }
+}
+@media (max-width: 380px) {
+  .muani-futures-terminal .terminal-market { padding-inline-start: 12px; }
+}

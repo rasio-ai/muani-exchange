@@ -1,0 +1,61 @@
+package com.rasio.shared.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+
+import com.rasio.shared.dao.MiningOrderDao;
+import com.rasio.shared.dao.MiningOrderDetailDao;
+import com.rasio.shared.entity.ActivityOrder;
+import com.rasio.shared.entity.MiningOrder;
+import com.rasio.shared.entity.MiningOrderDetail;
+import com.rasio.shared.pagination.Criteria;
+import com.rasio.shared.pagination.Restrictions;
+import com.rasio.shared.service.Base.BaseService;
+import com.querydsl.core.types.Predicate;
+@Service
+public class MiningOrderDetailService extends BaseService {
+	@Autowired
+	private MiningOrderDetailDao miningOrderDetailDao;
+	
+	public MiningOrderDetail findOne(Long id) {
+		return miningOrderDetailDao.findById(id).orElse(null);
+	}
+	
+    public MiningOrderDetail save(MiningOrderDetail miningOrderDetail) {
+        return miningOrderDetailDao.save(miningOrderDetail);
+    }
+
+    public MiningOrderDetail saveAndFlush(MiningOrderDetail miningOrderDetail) {
+        return miningOrderDetailDao.saveAndFlush(miningOrderDetail);
+    }
+    
+    public Page<MiningOrderDetail> findAll(Predicate predicate, Pageable pageable){
+    	return miningOrderDetailDao.findAll(predicate, pageable);
+    }
+    
+    public Page<MiningOrderDetail> findAllByMemberId(Long memberId, int pageNo, int pageSize) {
+    	Sort orders = Criteria.sortStatic("createTime.desc");
+        //Parameter paginasi
+        PageRequest pageRequest = PageRequest.of(pageNo - 1, pageSize, orders);
+        //Kriteria kueri
+        Criteria<MiningOrderDetail> specification = new Criteria<MiningOrderDetail>();
+        specification.add(Restrictions.eq("memberId", memberId, false));
+        
+        return miningOrderDetailDao.findAll(specification, pageRequest);
+    }
+    
+    public Page<MiningOrderDetail> findAllByMiningOrderId(Long miningOrderId, int pageNo, int pageSize) {
+    	Sort orders = Criteria.sortStatic("createTime.desc");
+        //Parameter paginasi
+        PageRequest pageRequest = PageRequest.of(pageNo - 1, pageSize, orders);
+        //Kriteria kueri
+        Criteria<MiningOrderDetail> specification = new Criteria<MiningOrderDetail>();
+        specification.add(Restrictions.eq("miningOrderId", miningOrderId, false));
+        
+        return miningOrderDetailDao.findAll(specification, pageRequest);
+    }
+}

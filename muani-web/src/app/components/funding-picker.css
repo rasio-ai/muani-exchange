@@ -1,0 +1,52 @@
+.funding-picker {
+  display: block;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--picker-height, 48px);
+  padding-inline: var(--picker-indent, 12px) calc(var(--picker-end, 12px) + var(--picker-icon, 20px) + 4px);
+  border: 1px solid var(--border);
+  border-radius: var(--picker-radius, 12px);
+  background: var(--background) right var(--picker-end, 14px) center / 12px 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23868993' d='M2 4h8L6 8z'/%3E%3C/svg%3E");
+  color: var(--foreground);
+  font-size: var(--picker-font, 16px);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.funding-picker option { color: var(--foreground); background: var(--header-panel); }
+.funding-picker:not(:disabled):hover { border-color: var(--muted); background-color: var(--color-006); }
+.funding-picker:disabled, .funding-picker:has(option[value=""]:disabled:checked) { color: var(--muted-foreground); }
+.funding-picker:disabled { background-color: var(--color-006); cursor: not-allowed; }
+:is(.deposit-preview-coin-picker, .withdraw-select):has(.funding-picker-coin) { --picker-indent: 44px; }
+.funding-picker-coin { position: absolute; inset: 50% auto auto 12px; translate: 0 -50%; pointer-events: none; }
+.funding-picker-coin .asset-coin { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--color-005); font-size: 12px; }
+
+/* Match the supplied menu spacing with native keyboard and touch behavior. */
+@supports (appearance: base-select) {
+  .funding-picker, .funding-picker::picker(select) { appearance: base-select; }
+  .funding-picker { display: flex; align-items: center; justify-content: space-between; gap: var(--picker-gap, 6px); padding-inline-end: var(--picker-end, 12px); background-image: none; white-space: nowrap; }
+  .funding-picker::picker-icon { content: ""; flex: none; width: var(--picker-icon, 20px); height: var(--picker-icon, 20px); background: var(--muted-foreground); clip-path: polygon(25% 40%, 75% 40%, 50% 65%); }
+  .funding-picker:open::picker-icon { rotate: 180deg; }
+  .funding-picker::picker(select) {
+    margin-block: 2px;
+    max-height: min(250px, 50dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: var(--picker-radius, 12px);
+    background: var(--header-panel);
+    box-shadow: 0 8px 24px #0003;
+    color: var(--foreground);
+  }
+  .funding-picker option { min-height: 44px; padding: 8px 12px; border-radius: 6px; background: transparent; font-size: 14px; }
+  .funding-picker option:checked:not(:disabled) { background: var(--header-selected); font-weight: 600; }
+  .funding-picker option:not(:disabled):not(:checked):is(:hover, :focus-visible) { background: var(--header-hover); }
+  .funding-picker option:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  .funding-picker option::checkmark { order: 1; margin-inline-start: auto; color: var(--primary); }
+  .funding-picker option:disabled { color: var(--muted-foreground); }
+}
+@media (forced-colors: active) {
+  .funding-picker { appearance: auto; background-image: none; padding-inline-end: var(--picker-end, 12px); }
+  .funding-picker::picker(select) { appearance: auto; }
+}

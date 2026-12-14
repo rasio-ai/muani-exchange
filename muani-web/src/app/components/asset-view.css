@@ -1,0 +1,226 @@
+.asset-shell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: calc(100dvh - 3.5rem);
+  font-size: 14px;
+  line-height: 1.45;
+}
+:is(.asset-shell, .asset-transfer) :is(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.asset-sidebar {
+  display: grid;
+  gap: 12px;
+  align-self: start;
+  position: sticky;
+  top: 3.5rem;
+  max-height: calc(100dvh - 3.5rem);
+  overflow-y: auto;
+  padding: 28px 4px 24px 24px;
+}
+.asset-sidebar :is(a, summary) {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 8px;
+}
+.asset-sidebar :is(a, summary):hover, .asset-sidebar [aria-current="page"] { background: var(--color-005); }
+.asset-sidebar [aria-current="page"] { font-weight: 600; }
+.asset-sidebar summary { list-style: none; cursor: pointer; }
+.asset-sidebar summary::-webkit-details-marker { display: none; }
+.asset-sidebar svg { flex: none; }
+.asset-sidebar .asset-nav-chevron { color: var(--muted-foreground); }
+.asset-nav-chevron { margin-inline-start: auto; }
+.asset-sidebar details[open] .asset-nav-chevron { rotate: 180deg; }
+.asset-nav-items { display: grid; gap: 8px; margin-top: 8px; }
+.asset-sidebar details:not([open]) > .asset-nav-items { display: none; }
+.asset-sidebar .asset-nav-items a { padding-inline-start: 47px; }
+
+.asset-main { grid-column: 2; width: 100%; min-width: 0; padding: 24px 32px 32px; }
+.asset-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 12px; }
+.asset-heading h1 { font-size: 20px; font-weight: 600; line-height: 1.4; }
+.asset-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.asset-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--color-005);
+  font-weight: 600;
+}
+.asset-action:is(a, :enabled):hover { background: var(--color-012); }
+.asset-action-primary { background: var(--foreground); color: var(--background); }
+.asset-action-primary:is(a, :enabled):hover { background: var(--color-002); }
+.asset-action:disabled { opacity: .6; cursor: default; }
+
+.asset-panel { min-width: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--background); }
+.asset-panel-body { padding: 24px 32px; }
+.asset-summary { min-height: 208px; padding: 26px 32px 32px; overflow-wrap: anywhere; }
+.asset-summary-label { display: flex; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 16px; }
+.asset-eye { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 8px; }
+.asset-eye:hover { background: var(--color-005); color: var(--foreground); }
+.asset-value { margin-top: 4px; font-size: clamp(30px, 5vw, 48px); line-height: 1.15; font-weight: 700; }
+.asset-value small { font-size: 16px; font-weight: 500; white-space: nowrap; }
+.asset-coin {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-005);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.asset-controls, .asset-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.asset-controls { justify-content: space-between; margin-bottom: 12px; }
+.asset-filters { max-width: 100%; }
+.asset-search { display: flex; align-items: center; gap: 8px; width: min(230px, 100%); min-height: 40px; padding: 0 10px; border-radius: 8px; background: var(--color-005); color: var(--muted-foreground); }
+.asset-search svg { flex: none; }
+.asset-search input { flex: 1; min-width: 0; min-height: inherit; color: var(--foreground); }
+.asset-search:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.asset-shell .asset-search input:focus-visible { outline: none; }
+.asset-check { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+.asset-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+.asset-check:has(:disabled) { cursor: default; color: var(--muted-foreground); }
+.asset-table-scroll { overflow-x: auto; scrollbar-width: thin; }
+.asset-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.asset-spot-table { min-width: 660px; }
+.asset-table :is(th, td) { padding: 0 8px; text-align: right; }
+.asset-table :is(th, td):first-child { padding-inline-start: 0; text-align: left; }
+.asset-table :is(th, td):last-child { padding-inline-end: 0; }
+.asset-table thead th { height: 56px; color: var(--muted-foreground); font-weight: 500; }
+.asset-table thead button { min-height: 40px; border-radius: 4px; }
+.asset-table thead button:hover { color: var(--foreground); }
+.asset-table tbody tr { height: 68px; border-top: 1px solid var(--border); }
+.asset-empty { padding: 24px 0; text-align: center; color: var(--muted-foreground); }
+
+/* Transfer follows the supplied desktop form width; only the underlying Muani accounts are selectable. */
+.asset-transfer { max-width: 1232px; margin-inline: auto; padding: 24px 16px 56px; font-size: 14px; line-height: 1.5; }
+.asset-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 28px; font-size: 12px; color: var(--muted-foreground); }
+.asset-crumb a:hover { text-decoration: underline; }
+.asset-crumb [aria-current] { color: var(--foreground); font-weight: 600; }
+.asset-transfer-title { margin-top: 20px; font-size: 24px; font-weight: 600; }
+.asset-transfer-form { max-width: 536px; margin-top: 24px; }
+.asset-transfer-form fieldset { min-width: 0; }
+.asset-transfer-form legend, .asset-transfer-field > :is(label, p):first-child, label.asset-transfer-field, .asset-transfer-history h2 { font-size: 16px; font-weight: 600; }
+.asset-transfer-form legend { margin-bottom: 16px; }
+.asset-transfer-accounts { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; }
+.asset-transfer-accounts > div { display: grid; gap: 8px; }
+.asset-transfer-accounts label { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 8px; color: var(--muted-foreground); }
+.asset-transfer-accounts .funding-picker { --picker-height: 44px; --picker-radius: 8px; --picker-font: 14px; font-weight: 600; }
+.asset-transfer-swap { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--border); border-radius: 8px; background: var(--color-006); color: var(--foreground); }
+.asset-transfer-swap:hover:not(:disabled) { background: var(--header-hover); }
+.asset-transfer-swap:disabled { color: var(--muted-foreground); }
+.asset-transfer-field { display: grid; gap: 8px; margin-top: 24px; }
+.asset-transfer-field .funding-picker { font-weight: 500; }
+.asset-transfer-coin, .asset-transfer-amount { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 48px; width: 100%; border: 1px solid var(--border); border-radius: 12px; padding-inline: 12px; background: var(--background); }
+.asset-transfer-coin .asset-coin { width: 24px; height: 24px; }
+.asset-transfer-amount:focus-within { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.asset-transfer-amount[data-invalid="true"] { border-color: var(--color-004); }
+.asset-transfer-amount input { flex: 1; min-width: 0; min-height: 46px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.asset-transfer .asset-transfer-amount input:focus-visible { outline: none; }
+.asset-transfer-unit { flex: none; color: var(--muted-foreground); font-size: 12px; font-weight: 600; }
+.asset-transfer-amount button { flex: none; min-width: 44px; min-height: 44px; padding-inline: 6px; border-radius: 6px; color: var(--primary); font-size: 13px; font-weight: 600; }
+.asset-transfer-amount button:hover:not(:disabled) { background: var(--header-hover); }
+.asset-transfer :disabled { cursor: not-allowed; }
+.asset-transfer-amount button:disabled { color: var(--muted-foreground); }
+.asset-transfer-available { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted-foreground); }
+.asset-transfer-available output { color: var(--foreground); font-variant-numeric: tabular-nums; text-align: end; overflow-wrap: anywhere; }
+.asset-transfer-amount-error { color: var(--color-004); font-size: 13px; }
+.asset-transfer-note { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted-foreground); }
+.asset-transfer-confirm { width: 100%; min-height: 48px; margin-top: 20px; border-radius: 12px; }
+.asset-transfer-confirm:disabled { background: var(--color-005); color: var(--muted-foreground); opacity: 1; }
+@media (width < 480px) {
+  .asset-transfer-accounts label { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+.asset-transfer-history { margin-top: 56px; }
+.asset-transfer-history-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.asset-transfer-history-head a { margin-inline-start: auto; }
+.asset-transfer-review { position: fixed; inset: 0; margin: auto; width: min(420px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; border: 1px solid var(--border); border-radius: 16px; padding: 24px; background: var(--header-panel); color: var(--foreground); }
+.asset-transfer-review::backdrop { background: #000b; }
+.asset-transfer-review h2 { font-size: 18px; font-weight: 600; }
+.asset-transfer-review dl { display: grid; gap: 10px; margin-block: 16px 24px; }
+.asset-transfer-review dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.asset-transfer-review dt { color: var(--muted-foreground); }
+.asset-transfer-review dd { overflow-wrap: anywhere; font-weight: 600; }
+
+/* Asset history and settings panels; not the trading terminals. */
+.asset-order-main .asset-heading { min-height: 51px; }
+.asset-order-panel { min-width: 0; border: 1px solid var(--border); border-radius: 16px; padding: 16px 32px 24px; }
+.asset-order-panel .fa-nav, .asset-order-panel > div:has(> .asset-order-tabs) { padding-inline: 0; }
+.asset-order-panel .asset-order-tabs { display: flex; flex-wrap: nowrap; gap: 28px; max-width: 100%; padding: 0; overflow-x: auto; scrollbar-width: thin; }
+.asset-order-tabs :is(button, a) { position: relative; display: inline-flex; flex: none; align-items: center; min-height: 48px; border: 0; font-size: 16px; font-weight: 400; white-space: nowrap; }
+.asset-order-tabs :is([aria-selected="true"], [aria-current="page"]) { color: var(--foreground); font-weight: 600; }
+.asset-order-tabs :is([aria-selected="true"], [aria-current="page"])::after { content: ""; position: absolute; inset: auto auto 0 50%; translate: -50%; width: 16px; height: 3px; border-radius: 2px; background: currentColor; }
+.asset-order-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 14px; margin: 16px 0 8px; }
+.asset-order-field { display: grid; gap: 6px; min-width: 0; width: min(160px, 100%); color: var(--muted-foreground); font-size: 12px; }
+.asset-order-field select { width: 100%; min-height: 40px; min-width: 0; padding-inline: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); color: var(--foreground); font-size: 14px; }
+.asset-order-reset { margin-inline-start: auto; }
+.asset-order-panel :is(.asset-order-scroll, .fa-table) { min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+.asset-order-panel :is(.asset-order-scroll, .fa-table) thead { background: var(--background); }
+.asset-order-panel :is(.asset-order-scroll, .fa-table) th { height: 52px; font-weight: 500; }
+.asset-order-panel :is(.asset-order-scroll, .fa-table) td { height: 46px; }
+.asset-order-panel .fa-table :is(th, td) { padding-inline: 8px; }
+.asset-order-panel .fa-table :is(th, td):first-child { padding-inline-start: 0; }
+.asset-order-panel .fa-table :is(th, td):last-child { padding-inline-end: 0; }
+.asset-order-empty { min-height: 104px; justify-items: center; align-content: center; gap: 8px; }
+.asset-order-empty svg { display: none; }
+.asset-order-back, .asset-order-other { display: none; }
+
+.asset-funding-shell .asset-order-scroll table { min-width: 560px; }
+.asset-funding-shell .asset-order-scroll tbody th[scope="row"] { min-width: 64px; }
+
+.asset-settings-tabs { border-bottom: 1px solid var(--border); color: var(--muted-foreground); }
+.asset-settings-tabs a:hover { color: var(--foreground); }
+.asset-settings-tabs a:focus-visible { outline-offset: -2px; }
+.asset-settings-body { padding-top: 24px; }
+.asset-settings-body h2 { font-size: 16px; font-weight: 600; }
+.asset-settings-rows, .asset-settings-note { margin-top: 8px; }
+.asset-settings-rows > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; min-height: 56px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.asset-settings-rows > div:last-child { border-bottom: 0; }
+.asset-settings-rows dt, .asset-settings-note { color: var(--muted-foreground); }
+.asset-settings-rows dd { min-width: 0; max-width: min(36ch, 36vw); text-align: end; overflow-wrap: anywhere; font-weight: 600; }
+.asset-settings-status { display: inline-block; padding: 4px 8px; border-radius: 6px; background: var(--color-005); color: var(--muted-foreground); font-size: 12px; }
+.asset-settings-status[data-configured="true"] { background: color-mix(in srgb, var(--accent) 10%, var(--background)); color: var(--accent); }
+.asset-settings-note .asset-action { margin-top: 12px; }
+
+@media (max-width: 916px) {
+  .asset-shell { display: block; }
+  .asset-sidebar { position: static; display: flex; flex-wrap: wrap; gap: 4px; max-height: none; padding: 8px 16px; border-bottom: 1px solid var(--border); }
+  .asset-sidebar :is(a, summary) { min-height: 44px; padding: 0 10px; }
+  .asset-sidebar .asset-nav-items a { padding-inline-start: 10px; }
+  .asset-sidebar details { position: relative; }
+  .asset-sidebar details .asset-nav-items { position: absolute; inset-inline-start: 0; width: max-content; z-index: 1; margin-top: 0; padding: 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--header-panel); }
+  .asset-main { padding: 16px; }
+  .asset-heading { min-height: 44px; }
+  .asset-summary, .asset-panel-body { padding: 16px; }
+  .asset-summary { min-height: 0; }
+  .asset-table tbody tr { height: 60px; }
+  .asset-transfer { padding-top: 16px; }
+  .asset-transfer-form { margin-top: 20px; }
+  .asset-transfer-history { margin-top: 32px; }
+  .asset-order-shell > .asset-sidebar { display: none; }
+  .asset-order-main .asset-heading { min-height: 44px; }
+  .asset-order-back { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 8px; font-size: 26px; }
+  .asset-order-back:hover { background: var(--color-005); }
+  .asset-order-other { display: grid; min-height: 44px; width: fit-content; align-items: center; margin: 8px auto 0; color: var(--primary); }
+  .asset-order-panel { border: 0; border-radius: 0; padding: 0; }
+  .asset-order-panel .asset-order-tabs { gap: 20px; }
+  .asset-order-tabs :is(button, a) { min-height: 44px; font-size: 14px; }
+  .asset-settings-body { padding-top: 16px; }
+  .asset-settings-note .asset-action { min-height: 44px; }
+  .asset-order-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .asset-order-field { width: 100%; }
+  .asset-order-field select, .asset-order-filters button { min-height: 44px; }
+  .asset-order-reset { margin-inline-start: 0; }
+  .asset-order-empty { min-height: 132px; }
+  .asset-order-empty svg { display: block; }
+}

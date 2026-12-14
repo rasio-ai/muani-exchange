@@ -1,0 +1,417 @@
+:is(.futures-account-terminal, .futures-account-history) {
+  --fa-gutter: 16px;
+  --fa-control: 28px;
+  --fa-surface: var(--color-005);
+  --fa-hover: var(--color-011);
+  --fa-sheet: var(--header-panel);
+  --fa-primary: var(--foreground);
+  --fa-primary-hover: color-mix(in srgb, var(--foreground) 90%, var(--background));
+}
+
+.futures-account-terminal {
+  --fa-folder: color-mix(in srgb, var(--background) 70%, var(--foreground));
+  container-type: inline-size;
+  min-block-size: 240px;
+  border-top-width: 1px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+:root:not([data-theme="light"]) .muani-futures-terminal .futures-account-terminal {
+  --fa-sheet: #151517;
+  --fa-primary: #fff;
+  --fa-primary-hover: #eaeaed;
+  --fa-folder: #414348;
+  --fa-check: #4cd4e0;
+}
+
+.futures-account-terminal .fa-nav {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.futures-account-terminal .fa-tabs {
+  align-self: stretch;
+  align-items: stretch;
+  gap: 15px;
+  padding-inline: var(--fa-gutter);
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}
+
+.futures-account-terminal .fa-tabs button {
+  position: relative;
+  min-height: 40px;
+  padding-block-end: 2px;
+  border: 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.futures-account-terminal .fa-tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto auto 1px 50%;
+  translate: -50% 0;
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.futures-account-terminal .fa-tab-label {
+  display: block;
+  padding: 5px 4px;
+  border-radius: 4px;
+}
+
+.futures-account-terminal .fa-phone-history { display: none; }
+
+@media (hover: hover) {
+  .futures-account-terminal .fa-tabs button:hover .fa-tab-label { background: var(--fa-hover); }
+}
+
+.futures-account-terminal .fa-nav-controls {
+  align-self: stretch;
+  border-top: 1px solid var(--border);
+  padding-inline: var(--fa-gutter);
+}
+
+@container (min-width: 860px) {
+  .futures-account-terminal .fa-nav { flex-direction: row; }
+  .futures-account-terminal .fa-nav-controls { border-top: 0; }
+}
+
+.futures-account-terminal .fa-nav-controls label { min-height: 40px; }
+.futures-account-terminal .fa-nav-controls input { width: 14px; height: 14px; accent-color: var(--fa-check, var(--primary)); }
+.futures-account-terminal .fa-nav-controls .fa-refresh { display: grid; place-items: center; min-width: var(--fa-control); padding: 0; background: transparent; color: var(--muted-foreground); }
+.futures-account-terminal .fa-nav-controls .fa-refresh:hover:not(:disabled) { background: var(--fa-hover); color: var(--foreground); }
+.futures-account-terminal .fa-content { padding: 0 var(--fa-gutter) 8px; }
+.futures-account-terminal .fa-content > p { padding-inline: 0; }
+:is(.futures-account-terminal, .futures-account-history) .fa-toolbar { gap: 4px; justify-content: flex-start; padding: 8px 0; }
+:is(.futures-account-terminal, .futures-account-history) .fa-view { flex: none; padding: 0; border-color: var(--border); border-radius: 8px; background: var(--color-006); }
+:is(.futures-account-terminal, .futures-account-history) .fa-view button { min-width: 44px; min-height: var(--fa-control); padding-inline: 6px; border-radius: 7px; white-space: nowrap; }
+:is(.futures-account-terminal, .futures-account-history) .fa-view button[aria-pressed="true"] { background: var(--header-selected); color: var(--foreground); font-weight: 600; }
+:is(.futures-account-terminal, .futures-account-history) .fa-filters .funding-picker {
+  --picker-height: calc(var(--fa-control) + 2px);
+  --picker-font: 12px;
+  --picker-radius: 8px;
+  --picker-indent: 7px;
+  --picker-end: 5px;
+  --picker-gap: 4px;
+  --picker-icon: 12px;
+  width: auto;
+  max-width: 100%;
+  background-color: var(--color-006);
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.futures-account-terminal, .futures-account-history) .fa-filters .funding-picker:open { background-color: var(--header-selected); }
+.futures-account-terminal .fa-contract { border-radius: 6px; background: var(--color-006); padding: 6px 8px; }
+
+:is(.futures-account-terminal, .futures-account-history) :is(.fa-actions, .fa-nav-controls, .fa-empty) :is(button, select) {
+  min-height: var(--fa-control);
+  border: 0;
+  border-radius: 8px;
+  background: var(--fa-surface);
+  padding-inline: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+:is(.futures-account-terminal, .futures-account-history) :is(.fa-actions, .fa-nav-controls, .fa-empty) :is(button, select):hover:not(:disabled) { background: var(--fa-hover); }
+:is(.futures-account-terminal, .futures-account-history) :is(.fa-view, .fa-actions, .fa-nav-controls, .fa-empty) button:disabled { color: var(--muted-foreground); cursor: not-allowed; }
+:is(.futures-account-terminal, .futures-account-history) .fa-actions { gap: 12px; }
+:is(.futures-account-terminal, .futures-account-history) .fa-actions .fa-primary:not(:disabled) { background: var(--fa-primary); color: var(--background); }
+:is(.futures-account-terminal, .futures-account-history) .fa-actions .fa-primary:hover:not(:disabled) { background: var(--fa-primary-hover); }
+
+.futures-account-terminal .fa-empty {
+  min-height: 180px;
+  place-content: center;
+  gap: 8px;
+}
+
+:is(.futures-account-terminal, .futures-account-history) .fa-card {
+  padding-bottom: 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+:is(.futures-account-terminal, .futures-account-history) .fa-card:last-child { margin-bottom: 0; }
+
+:is(.futures-account-terminal, .futures-account-history) .fa-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+:is(.futures-account-terminal, .futures-account-history) .fa-coin { flex: 0 0 24px; border-radius: 50%; }
+
+:is(.futures-account-terminal, .futures-account-history) .fa-identity small { font-weight: 500; }
+:is(.futures-account-terminal, .futures-account-history) .fa-card .fa-identity small { margin-inline-start: 4px; }
+:is(.futures-account-terminal, .futures-account-history) .fa-table .fa-identity small { display: block; }
+:is(.futures-account-terminal, .futures-account-history) [data-side="Long"] { --fa-side: var(--accent); }
+:is(.futures-account-terminal, .futures-account-history) [data-side="Short"] { --fa-side: var(--color-004); }
+:is(.futures-account-terminal, .futures-account-history) [data-side] .fa-identity { color: var(--fa-side); }
+:is(.futures-account-terminal, .futures-account-history) .fa-position-card > header { display: flex; align-items: center; gap: 4px; }
+:is(.futures-account-terminal, .futures-account-history) .fa-position-card h3 { min-width: 0; }
+.futures-account-terminal .fa-position-tools { display: inline-flex; flex: none; gap: 2px; margin-inline-start: 4px; vertical-align: middle; }
+.futures-account-terminal .fa-position-tools button { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 4px; color: var(--muted-foreground); }
+.futures-account-terminal .fa-position-tools button:is(:hover, :focus-visible) { background: var(--fa-surface); color: var(--foreground); }
+:is(.futures-account-terminal, .futures-account-history) .fa-card :is(.fa-desktop-metrics, .fa-phone-metrics) .fa-metrics,
+.futures-account-terminal .fa-card > .fa-metrics {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px 0;
+  margin-block: 4px 16px;
+}
+:is(.futures-account-terminal, .futures-account-history) .fa-card .fa-metrics > div { padding-inline-end: 8px; }
+:is(.futures-account-terminal, .futures-account-history) .fa-card dd { font-weight: 400; }
+:is(.futures-account-terminal, .futures-account-history) .fa-phone-metrics { display: none; }
+
+:is(.futures-account-terminal, .futures-account-history) .fa-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 14px;
+}
+
+.futures-account-terminal .fa-card-footer .fa-metrics {
+  width: min(56%, 814px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+:is(.futures-account-terminal, .futures-account-history) .fa-card-footer dd {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--color-006);
+  padding: 11px 12px;
+}
+
+:is(.futures-account-terminal, .futures-account-history) :is(.fa-card-footer, .fa-dialog-actions) button {
+  min-height: max(40px, var(--fa-control));
+  font-size: 14px;
+  font-weight: 500;
+}
+:is(.futures-account-terminal, .futures-account-history) .fa-position-card .fa-primary { min-width: 95px; }
+
+:is(.futures-account-terminal .fa-table, .futures-account-history .fa-position-table) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fa-hover) var(--color-006);
+}
+
+:is(.futures-account-terminal .fa-table, .futures-account-history .fa-position-table) thead th { height: 30px; font-weight: 400; }
+:is(.futures-account-terminal .fa-table, .futures-account-history .fa-position-table) tbody :is(th, td) { height: 62px; }
+:is(.futures-account-terminal .fa-table, .futures-account-history .fa-position-table) :is(th, td):first-child { padding-inline-start: 8px; }
+:is(.futures-account-terminal .fa-table, .futures-account-history .fa-position-table) :is(th, td):last-child { padding-inline-end: 0; }
+:is(.futures-account-terminal .fa-table, .futures-account-history .fa-position-table) tr[data-side] th { box-shadow: inset 2px 0 var(--fa-side); }
+:is(.futures-account-terminal .fa-table, .futures-account-history .fa-position-table) .fa-actions { flex-wrap: nowrap; }
+
+:is(.futures-account-terminal, .futures-account-history) .fa-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(400px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--fa-sheet);
+  color: var(--foreground);
+  overflow: auto;
+}
+
+:is(.futures-account-terminal, .futures-account-history) .fa-dialog::backdrop { background: #0009; }
+:is(.futures-account-terminal, .futures-account-history) .fa-dialog[data-sheet="cancel"] { font-size: 14px; line-height: 20px; }
+/* Position-share geometry from the supplied capture, with Muani identity and theme. */
+.futures-account-terminal .fa-dialog[data-sheet="share"] { width: min(656px, calc(100% - 32px)); padding: 0 20px 40px; border: 0; border-radius: 16px; background: var(--header-panel); font-size: 14px; line-height: 20px; }
+.futures-account-terminal .fa-dialog[data-sheet="share"]::backdrop { background: #000b; }
+.futures-account-terminal .fa-share-header { position: sticky; top: 0; z-index: 1; height: 72px; background: var(--header-panel); }
+.futures-account-terminal .fa-share-header .fa-dismiss { inset: 12px -8px auto auto; width: 40px; height: 40px; }
+.fa-share { display: grid; gap: 18px; width: min(100%, 480px); min-width: 0; margin-inline: auto; container-type: inline-size; }
+.fa-share-preview { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 260px; padding: 16px 20px; overflow: hidden; overflow-wrap: anywhere; border-radius: 12px; background: #070808; color: #f4f5f7; }
+.fa-share-art { position: absolute; inset: auto 12px 23px auto; z-index: -1; width: 162px; height: auto; pointer-events: none; }
+.fa-share-brand { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.fa-share-brand img { flex: none; width: min(104px, 30%); height: auto; }
+.fa-share-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.fa-share-preview :is(.fa-share-muted, dt, footer) { color: #a5aab0; font-size: 11px; line-height: 15px; }
+.fa-share-pair { display: flex; flex-wrap: wrap; gap: 0 10px; margin-block: 30px 8px; color: #a5aab0; font-size: 12px; line-height: 16px; }
+.fa-share-pair strong { color: var(--fa-share-side); font-weight: 600; }
+.fa-share-preview[data-side="Long"] { --fa-share-side: #43d9ad; }
+.fa-share-preview[data-side="Short"] { --fa-share-side: #ff7871; }
+.fa-share-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fa-share-values dl { display: grid; align-content: start; gap: 8px; }
+.fa-share-values dd { font-weight: 600; line-height: 18px; }
+.fa-share-values .fa-share-roe { font-size: 40px; line-height: 1.1; font-weight: 700; }
+.fa-share-values .fa-share-roe[data-wide] { font-size: 24px; }
+.fa-share-preview footer { margin-top: auto; padding-top: 12px; background: linear-gradient(transparent, #070808 12px); }
+.fa-share-options { min-inline-size: 0; }
+.fa-share-options legend { font-weight: 600; }
+.fa-share-options > div { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; }
+.fa-share-options label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+.futures-account-terminal .fa-dialog .fa-share-options input { flex: none; width: 16px; height: 16px; min-height: 0; margin: 0; accent-color: var(--foreground); cursor: pointer; }
+.fa-share-actions { display: flex; align-items: start; gap: 16px; }
+.fa-share-actions button { display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 56px; min-height: 56px; font-size: 12px; cursor: pointer; border-radius: 6px; }
+.fa-share-actions button:disabled { opacity: .55; cursor: wait; }
+.fa-share-actions button > span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--foreground); color: var(--background); }
+.fa-share-actions button:hover:not(:disabled) > span { opacity: .82; }
+.fa-share-status { min-height: 16px; color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
+.fa-share-text { width: 100%; margin-top: 4px; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--color-006); }
+@container (width < 460px) {
+  .fa-share-preview { padding-inline: 16px; }
+  .fa-share-art { width: min(28cqw, 94px); inset-inline-end: 4px; bottom: 36px; opacity: .75; }
+  .fa-share-values .fa-share-roe:not([data-wide]) { font-size: clamp(26px, 9cqw, 40px); }
+  .fa-share-values .fa-share-roe[data-wide] { font-size: clamp(15px, 6cqw, 24px); }
+}
+:is(.futures-account-terminal, .futures-account-history) .fa-dialog[data-sheet="cancel"] .fa-dialog-actions button { flex: 1; white-space: normal; }
+:is(.futures-account-terminal, .futures-account-history) .fa-dialog h2 { padding-inline-end: 36px; font-size: 18px; line-height: 24px; }
+:is(.futures-account-terminal, .futures-account-history) .fa-dialog .fa-dismiss {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: 8px 8px auto auto;
+  width: max(32px, var(--fa-control));
+  height: max(32px, var(--fa-control));
+  border-radius: 8px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+:is(.futures-account-terminal, .futures-account-history) .fa-dismiss:hover { background: var(--fa-surface); }
+:is(.futures-account-terminal, .futures-account-history) .fa-badge { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+:is(.futures-account-terminal, .futures-account-history) .fa-badge strong { margin-inline-end: 4px; font-size: 16px; overflow-wrap: anywhere; }
+:is(.futures-account-terminal, .futures-account-history) .fa-badge span { border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; }
+:is(.futures-account-terminal, .futures-account-history) .fa-badge span:first-of-type { color: var(--fa-side); border-color: var(--fa-side); }
+:is(.futures-account-terminal, .futures-account-history) .fa-dialog .fa-metrics { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+:is(.futures-account-terminal, .futures-account-history) .fa-dialog .fa-metrics > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+:is(.futures-account-terminal, .futures-account-history) .fa-dialog .fa-metrics dd { text-align: end; }
+:is(.futures-account-terminal, .futures-account-history) .fa-dialog-mode { border-radius: 8px; background: var(--fa-surface); padding: 10px 12px; font-weight: 500; }
+:is(.futures-account-terminal, .futures-account-history) .fa-dialog[data-sheet="tpsl"] .fa-dialog-mode { padding: 0 0 6px; border-radius: 0; border-bottom: 1px solid var(--border); background: transparent; }
+:is(.futures-account-terminal, .futures-account-history) .fa-dialog input { width: 100%; min-height: max(40px, var(--fa-control)); border-radius: 8px; background: var(--color-006); }
+.futures-account-terminal .fa-close-amount { gap: 0; border-radius: 8px; background: var(--color-006); padding: 4px 10px; color: var(--muted-foreground); }
+.futures-account-terminal .fa-close-amount input { min-height: 24px; padding: 0; border: 0; background: transparent; color: var(--foreground); }
+.futures-account-terminal .fa-close-range { position: relative; }
+.futures-account-terminal .fa-close-range > span { position: absolute; inset: 0 5px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.futures-account-terminal .fa-close-range > span::before { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: linear-gradient(to right, var(--foreground) var(--fa-range-fill), var(--fa-hover) var(--fa-range-fill)); }
+.futures-account-terminal .fa-close-range i { width: 6px; height: 6px; rotate: 45deg; background: var(--fa-hover); }
+.futures-account-terminal .fa-close-range input { position: relative; display: block; min-height: 24px; appearance: none; background: transparent; cursor: ew-resize; }
+.futures-account-terminal .fa-close-range input::-webkit-slider-thumb { appearance: none; width: 10px; height: 10px; border-radius: 2px; rotate: 45deg; background: var(--foreground); }
+.futures-account-terminal .fa-close-range input::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 2px; rotate: 45deg; background: var(--foreground); }
+
+@container (max-width: 700px) {
+  .futures-account-terminal .fa-card > .fa-metrics,
+  .futures-account-terminal .fa-card .fa-desktop-metrics .fa-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .futures-account-terminal .fa-card-footer :is(.fa-metrics, .fa-actions) { width: 100%; }
+  .futures-account-terminal .fa-card-footer button { flex: 1; padding-inline: 8px; }
+}
+
+@media (max-width: 916px), (pointer: coarse) {
+  :is(.futures-account-terminal, .futures-account-history) { --fa-control: 44px; }
+  .futures-account-terminal .fa-tabs button, .futures-account-terminal .fa-nav-controls label { min-height: 44px; }
+  .futures-account-terminal .fa-position-tools button { width: 44px; height: 44px; }
+  .fa-share-options label { min-height: 44px; }
+}
+
+@media (max-width: 916px) {
+  .futures-account-terminal .fa-nav { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+  .futures-account-terminal .fa-nav-controls { grid-column: 1 / -1; }
+  .futures-account-terminal .fa-tabs button[data-history]:not([aria-selected="true"]), .futures-account-terminal .fa-tab-count { display: none; }
+  .futures-account-terminal .fa-tabs button[aria-selected="true"] { font-weight: 600; }
+  .futures-account-terminal .fa-tabs button[aria-selected="true"]::after { display: none; }
+  .futures-account-terminal .fa-tab-label { padding-inline: 0; }
+  .futures-account-terminal .fa-phone-history { position: relative; display: grid; place-items: center; width: 44px; min-height: 44px; margin-inline-end: 8px; color: var(--muted-foreground); }
+  .futures-account-terminal .fa-phone-history select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+  .futures-account-terminal .fa-phone-history:focus-within { outline: 2px solid var(--primary); outline-offset: -2px; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-card { padding-top: 6px; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-card h3 { align-items: start; }
+  .futures-account-terminal .fa-position-card > header .fa-position-tools { margin-inline-start: auto; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-card .fa-identity small { display: block; margin: 2px 0 0; color: var(--muted-foreground); font-size: 12px; line-height: 20px; }
+  :is(.futures-account-terminal, .futures-account-history) :is(.fa-desktop-metrics, .fa-position-card .fa-card-footer > .fa-metrics) { display: none; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-phone-metrics { display: block; }
+  .futures-account-terminal .fa-card > .fa-metrics,
+  :is(.futures-account-terminal, .futures-account-history) .fa-card .fa-phone-metrics > .fa-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-card .fa-metrics > div:nth-child(even) { padding-inline-end: 0; text-align: end; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-position-card .fa-phone-metrics dd { font-size: 14px; line-height: 20px; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-position-card .fa-phone-metrics .fa-metrics > div:nth-child(-n+2) { min-height: 50px; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-position-card .fa-phone-metrics .fa-metrics > div:nth-child(-n+2) dd { font-size: 16px; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-card .fa-actions { flex: 1 0 100%; gap: 8px; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-card .fa-actions button { flex: 1; min-width: 0; padding-inline: 6px; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-position-card .fa-actions button[data-action="market"]:not(:disabled) { background: var(--fa-surface); color: var(--foreground); }
+  :is(.futures-account-terminal, .futures-account-history) .fa-position-card .fa-actions button[data-action="market"]:hover:not(:disabled) { background: var(--fa-hover); }
+  :is(.futures-account-terminal, .futures-account-history) .fa-dialog {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 20px);
+    margin: 0;
+    border: 0;
+    border-radius: 16px 16px 0 0;
+    padding: 30px var(--fa-gutter) calc(24px + env(safe-area-inset-bottom));
+    background: var(--header-panel);
+  }
+  :is(.futures-account-terminal, .futures-account-history) .fa-dialog[data-sheet="cancel"] { padding: 28px 14px calc(16px + env(safe-area-inset-bottom)); }
+  .futures-account-terminal .fa-dialog[data-sheet="share"] { width: 100%; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 16px 16px 0 0; }
+  .futures-account-terminal .fa-dialog[data-sheet="share"]::before { content: none; }
+  .futures-account-terminal .fa-share-header { height: 48px; }
+  .futures-account-terminal .fa-share-header::before { content: ""; position: absolute; top: 6px; left: 50%; translate: -50%; width: 40px; height: 4px; border-radius: 8px; background: var(--muted); }
+  .futures-account-terminal .fa-share-header .fa-dismiss { inset: 1px -8px auto auto; width: 44px; height: 44px; }
+  .futures-account-terminal .fa-share-options label { min-height: 44px; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-dialog::before {
+    content: "";
+    position: absolute;
+    inset: 6px auto auto 50%;
+    translate: -50% 0;
+    width: 40px;
+    height: 4px;
+    border-radius: 8px;
+    background: var(--muted);
+  }
+  :is(.futures-account-terminal, .futures-account-history) .fa-dialog h2 { padding-inline-end: 44px; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-dialog .fa-dismiss { inset-block-start: 16px; }
+  :is(.futures-account-terminal, .futures-account-history) .fa-dialog-actions button { flex: 1; }
+}
+
+/* Account history keeps its nav and full-width scroll areas; only the position surface reuses the terminal layout. */
+.futures-account-history .fa-nav { flex-direction: row; align-items: stretch; }
+.futures-account-history .fa-nav-controls { padding-inline: 8px 0; border-top: 0; }
+.futures-account-history .fa-nav-controls .fa-refresh { display: grid; place-items: center; width: max(36px, var(--fa-control)); min-height: max(36px, var(--fa-control)); padding: 0; background: transparent; color: var(--muted-foreground); }
+.futures-account-history .fa-nav-controls .fa-refresh:hover:not(:disabled) { background: var(--fa-hover); color: var(--foreground); }
+.futures-account-history .fa-toolbar { padding: 12px 0; }
+.futures-account-history .fa-position-note { padding: 0 0 8px; }
+.futures-account-history .fa-mark-notice { margin-bottom: 4px; }
+.futures-account-history .fa-position-card { border-bottom: 0; }
+.futures-account-history .fa-position-card + .fa-position-card { border-top: 1px solid var(--border); padding-top: 8px; }
+.futures-account-history .fa-identity strong { font-weight: 600; }
+.futures-account-history .fa-card .fa-identity { gap: 8px; }
+.futures-account-history .fa-card .fa-identity small { font-size: 12px; }
+.futures-account-history .fa-card .fa-metrics dd { font-size: 14px; }
+.futures-account-history :is(.fa-pnl-idr, .fa-mark-stamp) { font-size: 12px; }
+.futures-account-history .fa-card-footer { justify-content: space-between; }
+.futures-account-history .fa-card-footer .fa-metrics { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 320px); }
+.futures-account-history .fa-card .fa-actions > button { min-width: 88px; }
+.futures-account-history .fa-position-table .fa-identity small { color: var(--muted-foreground); }
+
+@media (max-width: 916px) {
+  .futures-account-history .fa-nav-controls { padding-inline: 0; }
+  .futures-account-history .fa-card .fa-actions > button { min-width: 0; }
+  .futures-account-history .fa-card .fa-phone-metrics .fa-metrics > div:last-child { grid-column: 1 / -1; padding: 8px 12px; border-radius: 8px; background: var(--color-006); }
+  .futures-account-history .fa-dialog input { font-size: 16px; }
+}
+
+.fa-replay-dialog { position: fixed; inset: 0; margin: auto; width: min(748px, calc(100% - 28px)); max-height: calc(100dvh - 24px); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--border); border-radius: 16px; background: var(--header-panel); color: var(--foreground); padding: 20px; }
+.fa-replay-dialog::backdrop { background: #000b; }
+.fa-replay-dialog h2 { padding-inline-end: 40px; font-size: 17px; }
+.fa-replay-dialog .fa-dismiss { position: absolute; top: 6px; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; color: var(--muted-foreground); font-size: 22px; }
+.fa-replay-dialog .fa-dismiss:hover { background: var(--color-005); }
+.fa-replay-body { display: grid; gap: 12px; min-width: 0; margin-top: 10px; }
+.fa-replay-canvas { display: block; width: 100%; height: clamp(288px, 42dvh, 400px); border-radius: 10px; }
+.fa-replay-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.fa-replay-seek { width: 100%; min-height: 44px; accent-color: var(--primary); }
+.fa-replay-readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; overflow-wrap: anywhere; }
+.fa-replay-readout dt { color: var(--muted-foreground); }
+.fa-replay-readout dd { font-weight: 600; }
+@media (width <= 916px) {
+  .fa-replay-dialog { inset: auto 0 0; margin: 0; width: 100%; padding: 16px 12px calc(12px + env(safe-area-inset-bottom)); border-radius: 16px 16px 0 0; }
+}

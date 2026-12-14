@@ -1,0 +1,356 @@
+.order-preview button,
+.order-preview-unit {
+  cursor: pointer;
+}
+
+.order-preview :is(button, input[type="range"]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.order-preview :is(.order-preview-side, .order-preview-action) { text-align: center; }
+.order-preview-sides {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-005);
+}
+.order-preview-sides::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--accent);
+  clip-path: polygon(0 0, calc(50% + 16px) 0, 50% 100%, 0 100%);
+}
+.order-preview-sides[data-side="Jual"]::before {
+  background: var(--color-004);
+  clip-path: polygon(calc(50% + 16px) 0, 100% 0, 100% 100%, 50% 100%);
+}
+.order-preview-side { color: var(--muted-foreground); }
+.order-preview-side[aria-pressed="true"], .order-preview-action { color: #fff; }
+.order-preview-action { background: var(--accent); }
+.order-preview-action:is([data-side="Jual"], [data-side="Short"]) { background: var(--color-004); }
+
+.order-preview-tab[aria-selected="true"] {
+  border-color: var(--foreground);
+  color: var(--foreground);
+}
+
+.order-preview-field[data-disabled] {
+  opacity: 0.5;
+}
+
+.order-preview-field input:disabled {
+  cursor: not-allowed;
+}
+
+.order-preview-field input:focus {
+  outline: none;
+}
+
+.order-preview-field:has(input:focus) {
+  border-color: var(--primary);
+  outline: 1px solid var(--primary);
+}
+
+.order-preview-field:has(input[aria-invalid="true"]):not(:focus-within) {
+  border-color: var(--color-004);
+}
+
+:is(.order-preview[data-market="futures"], .fa-position-leverage) {
+  --ticket-panel: var(--background);
+  --ticket-text: var(--foreground);
+  --ticket-muted: var(--muted-foreground);
+  --ticket-field: var(--color-006);
+  --ticket-button: var(--color-005);
+  --ticket-selected: var(--color-011);
+  --ticket-border: var(--border);
+  --ticket-dialog: var(--header-panel);
+  --ticket-up: var(--accent);
+  --ticket-down: var(--color-004);
+  --ticket-warning: var(--color-013);
+  --ticket-action-text: var(--background);
+  --ticket-focus: var(--primary);
+  --ticket-choice: var(--ticket-dialog);
+  --ticket-choice-border: var(--ticket-border);
+  --ticket-heading: var(--ticket-text);
+  --ticket-handle: var(--muted);
+  min-width: 0;
+  width: 100%;
+  background: var(--ticket-panel);
+  color: var(--ticket-text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+:root:not([data-theme="light"]) .muani-futures-terminal :is(.order-preview[data-market="futures"], .fa-position-leverage) {
+  --ticket-border: #27282b;
+  --ticket-down: #f1493f;
+  --ticket-choice: #161618;
+  --ticket-choice-border: #28292c;
+  /* Use the ticket source's dark ink: white on Long is only 2.1:1. */
+  --ticket-action-text: #070808;
+  --ticket-heading: #eaeaed;
+  --ticket-focus: #78dce5;
+}
+
+:is(.order-preview[data-market="futures"], .fa-position-leverage) {
+  & :is(button, select):disabled { opacity: .55; cursor: not-allowed; }
+  & :is(button, select, input):focus-visible { outline: 2px solid var(--ticket-focus); outline-offset: 2px; }
+  & .order-preview-up { color: var(--ticket-up); }
+  & .order-preview-down { color: var(--ticket-down); }
+  & .order-preview-warning { color: var(--ticket-warning); }
+
+  & .order-preview-heading { display: flex; height: 40px; padding-inline: 16px; }
+  & .order-preview-heading strong { display: grid; align-items: center; font-weight: 600; }
+  & :is(.order-preview-heading strong, .order-preview-tab[aria-selected="true"]) { position: relative; color: var(--ticket-text); }
+  & :is(.order-preview-heading strong, .order-preview-tab[aria-selected="true"])::after {
+    content: "";
+    position: absolute;
+    inset: auto auto 0 50%;
+    translate: -50%;
+    width: 16px;
+    height: 3px;
+    border-radius: 1px;
+    background: var(--ticket-text);
+  }
+  & .order-preview-toolbar { padding: 8px 16px 0; }
+  & :is(.order-preview-settings, .order-preview-position) { display: flex; font-size: 12px; }
+  & :is(.order-preview-settings, .order-preview-position) button { flex: 1; min-width: 0; border-radius: 6px; text-align: center; }
+  & .order-preview-settings { gap: 4px; }
+  & .order-preview-settings button { min-height: 24px; padding-inline: 3px; line-height: 16px; background: var(--ticket-button); }
+  & :is(.order-preview-settings, .order-preview-submissions) button:hover:not(:disabled) { filter: brightness(1.13); }
+  & .order-preview-position { margin-top: 8px; padding: 2px; background: var(--ticket-button); border-radius: 8px; }
+  & .order-preview-position button { min-height: 28px; color: var(--ticket-muted); font-weight: 600; }
+  & .order-preview-position button[aria-pressed="true"] { background: var(--ticket-selected); color: var(--ticket-text); }
+  & .order-preview-tabs { height: 33px; margin-top: 8px; border: 0; }
+  & .order-preview-tab { border: 0; color: var(--ticket-muted); font-size: 12px; }
+  & .order-preview-select { display: none; }
+  & .order-preview-form { display: flex; flex-direction: column; gap: 0; padding: 12px 16px 0; }
+  & :is(.order-preview-available, .order-preview-submissions > div > div) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;
+    min-height: 18px;
+    color: var(--ticket-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  & .order-preview-submissions > div > div > :first-child { flex-shrink: 0; }
+  & :is(.order-preview-available, .order-preview-submissions > div > div) > :last-child { color: var(--ticket-text); text-align: end; }
+  & .order-preview-form > .order-preview-number { margin-top: 4px; }
+  & .order-preview-form > .order-preview-number[data-kind="amount"] { margin-top: 10px; }
+  & .order-preview-number > label { color: var(--ticket-muted); font-weight: 400; }
+  & .order-preview-field { border: 1px solid var(--ticket-border); border-radius: 8px; padding-inline: 10px; background: var(--ticket-field); }
+  & .order-preview-field input { width: 0; font-weight: 400; }
+  & .order-preview-field input::placeholder, & .order-preview-field output { color: var(--ticket-muted); }
+  & .order-preview-field button { color: var(--ticket-muted); }
+  & .order-preview-field button:hover { color: var(--ticket-text); }
+  & .order-preview-field:has(.order-preview-steppers) { padding-inline-end: 0; }
+  & .order-preview-field .order-preview-steppers { flex: none; }
+  & .order-preview-field[data-disabled] { opacity: 1; }
+  & .order-preview-field:has(input:focus) { border-color: var(--ticket-muted); outline: none; }
+  & .order-preview-field input:focus { outline: none; }
+  & .order-preview-field:has(input[aria-invalid="true"]):not(:focus-within) { border-color: var(--ticket-down); }
+  & .order-preview-form > .order-preview-number[data-kind="amount"] input::placeholder { color: transparent; }
+  & .order-preview-size { margin-inline: 6px; }
+  & .order-preview-rail { position: relative; }
+  & .order-preview-marks { position: absolute; inset: 0 5px; pointer-events: none; }
+  & .order-preview-marks::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: linear-gradient(to right, var(--ticket-text) var(--order-percent), var(--ticket-selected) var(--order-percent));
+  }
+  & .order-preview-marks > span {
+    position: absolute;
+    top: 50%;
+    translate: -50% -50%;
+    rotate: 45deg;
+    width: 6px;
+    height: 6px;
+    background: var(--ticket-selected);
+  }
+  & .order-preview-marks > span[data-filled="true"] { background: var(--ticket-text); }
+  & .order-preview-range { position: relative; appearance: none; display: block; width: 100%; height: 24px; background: transparent; cursor: ew-resize; }
+  & .order-preview-range:disabled { cursor: not-allowed; opacity: .5; }
+  & .order-preview-range::-webkit-slider-thumb { appearance: none; width: 10px; height: 10px; border: 0; border-radius: 2px; background: var(--ticket-text); rotate: 45deg; }
+  & .order-preview-range::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 2px; background: var(--ticket-text); rotate: 45deg; }
+  & .order-preview-slider-tip {
+    position: absolute;
+    z-index: 1;
+    bottom: 29px;
+    left: clamp(24px, var(--order-percent), calc(100% - 24px));
+    translate: -50%;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: var(--ticket-selected);
+    color: var(--ticket-text);
+    font-size: 12px;
+    font-weight: 600;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  & .order-preview-slider-tip::after { content: ""; position: absolute; left: calc(50% - 4px); bottom: -3px; width: 8px; height: 8px; rotate: 45deg; background: inherit; }
+  & .order-preview-rail:is([data-dragging], :has(input:focus-visible)) .order-preview-slider-tip { visibility: visible; }
+  & .order-preview-estimates > div { display: flex; justify-content: space-between; gap: 8px; }
+  & .order-preview-estimates dt { color: var(--ticket-muted); }
+  & .order-preview-estimates dd { text-align: end; overflow-wrap: anywhere; }
+  & .order-preview-entry-estimates { font-size: 12px; }
+  & .order-preview-options { margin-top: 8px; color: var(--ticket-text); }
+  & .order-preview-protection { display: flex; align-items: center; min-height: 22px; gap: 8px; cursor: pointer; }
+  & .order-preview-protection span { text-decoration: underline dashed var(--ticket-muted); text-underline-offset: 4px; }
+  & :is(.order-preview-protection, .order-preview-remember) input { width: 16px; height: 16px; flex: none; accent-color: var(--ticket-text); }
+  & .order-preview-protection input { appearance: none; display: grid; place-content: center; border: 1px solid var(--ticket-selected); border-radius: 4px; }
+  & .order-preview-protection input:checked { background: var(--ticket-text); border-color: var(--ticket-text); }
+  & .order-preview-protection input:checked::before { content: ""; width: 8px; height: 4px; border-left: 2px solid var(--ticket-dialog); border-bottom: 2px solid var(--ticket-dialog); rotate: -45deg; translate: 0 -1px; }
+  & .order-preview-submissions { display: flex; gap: 10px; margin-top: 6px; }
+  & .order-preview-submissions > div { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 8px; }
+  & .order-preview-submissions button { display: grid; place-items: center; min-height: 42px; padding-inline: 4px; border-radius: 8px; background: var(--ticket-up); color: var(--ticket-action-text); font-weight: 600; }
+  & .order-preview-submissions button[data-side="Short"] { background: var(--ticket-down); }
+  & .order-preview-access { margin-top: 10px; border-radius: 8px; }
+  & a.order-preview-access { background: var(--ticket-text); color: var(--ticket-panel); }
+  & .order-preview-result { margin-top: 8px; color: var(--ticket-muted); overflow-wrap: anywhere; }
+  & .order-preview-result:empty { margin: 0; }
+  & .order-preview-account { margin-top: 24px; padding: 16px; border-top: 1px solid var(--ticket-border); font-size: 12px; }
+  & :is(.order-preview-account-heading, .order-preview-account dl > div) { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  & .order-preview-account-heading { margin-bottom: 10px; }
+  & .order-preview-account-heading h2 { font-size: 14px; }
+  & .order-preview-account-heading a { color: var(--primary); }
+  & .order-preview-account :is(h2, h3) { font-weight: 600; }
+  & .order-preview-account h3 { margin: 12px 0 4px; }
+  & .order-preview-account dl > div { margin-bottom: 4px; }
+  & .order-preview-account dt, & .order-preview-account p { color: var(--ticket-muted); }
+  & .order-preview-account dd { text-align: end; overflow-wrap: anywhere; }
+  & .order-preview-account p { margin-top: 8px; }
+  & .order-preview-account-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 16px; }
+  & .order-preview-account-actions a { display: grid; flex: 1 0 auto; min-height: 32px; place-items: center; border-radius: 8px; padding-inline: 8px; background: var(--ticket-button); }
+  & .order-preview-account-actions a:hover { background: var(--ticket-selected); }
+
+  & .order-preview-confirm {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(480px, calc(100% - 24px));
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    border: 0;
+    border-radius: 16px;
+    padding: 32px;
+    background: var(--ticket-dialog);
+    color: var(--ticket-text);
+  }
+  & .order-preview-confirm::backdrop { background: #000a; }
+  & .order-preview-confirm h2 { padding-inline-end: 32px; font-size: 20px; font-weight: 600; line-height: 28px; }
+  & .order-preview-dismiss { position: absolute; inset: 32px 32px auto auto; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; font-size: 20px; }
+  & .order-preview-dismiss:hover { background: var(--ticket-button); }
+  & .order-preview-confirm p:not(.order-preview-confirm-heading, .order-preview-warning) { color: var(--ticket-muted); }
+  & .order-preview-confirm-heading { margin-top: 12px; color: var(--ticket-heading); font-size: 16px; font-weight: 600; line-height: 22px; }
+  & .order-preview-confirm dl { margin-block: 4px 10px; }
+  & .order-preview-confirm[data-kind="confirm"] dl > div { align-items: center; min-height: 32px; padding-block: 4px; }
+  & .order-preview-confirm[data-kind="confirm"] dd { font-weight: 600; }
+  & .order-preview-confirm[data-kind="confirm"] > p:not(.order-preview-confirm-heading) { margin-block: 8px; }
+  & .order-preview-remember { display: flex; align-items: center; gap: 8px; min-height: 24px; color: var(--ticket-muted); }
+  & .order-preview-dialog-buttons { display: flex; gap: 8px; margin-top: 16px; }
+  & .order-preview-dialog-buttons button { display: grid; place-items: center; flex: 1; min-height: 40px; border: 1px solid var(--ticket-selected); border-radius: 6px; padding-inline: 8px; background: var(--ticket-button); font-weight: 400; }
+  & .order-preview-dialog-buttons button:last-child { background: var(--ticket-text); color: var(--ticket-panel); }
+  & .order-preview-dialog-buttons button:hover:not(:disabled) { filter: brightness(1.09); }
+  & .order-preview-margin-options { display: flex; gap: 8px; margin-top: 16px; }
+  & .order-preview-choice { position: relative; min-height: 40px; border: 1px solid var(--ticket-choice-border); border-radius: 8px; }
+  & .order-preview-choice[aria-pressed="true"] { border-color: var(--ticket-text); }
+  & .order-preview-margin-options button { flex: 1; background: var(--ticket-choice); font-weight: 600; text-align: center; }
+  & [data-kind="margin"] .order-preview-dialog-buttons button { border-radius: 8px; }
+  & .order-preview-check { position: absolute; inset: auto 0 0 auto; display: grid; place-items: center; width: 15px; height: 15px; border-radius: 8px 0 7px; background: var(--ticket-text); color: var(--ticket-dialog); font-size: 11px; }
+  & .order-preview-margin-detail { display: none; }
+  & .order-preview-margin-notes { display: grid; gap: 16px; margin-top: 16px; padding-block: 16px; border-top: 1px solid var(--ticket-border); font-size: 12px; line-height: 16px; }
+  & .order-preview-margin-notes strong { color: var(--ticket-text); }
+  & [data-kind="leverage"] { padding-block: 40px; }
+  & [data-kind="leverage"] .order-preview-dialog-buttons { margin-top: 24px; gap: 12px; }
+  & .order-preview-leverage p { font-size: 12px; line-height: 16px; }
+  & .order-preview-leverage h3 { margin-block: 16px; font-size: 16px; font-weight: 600; }
+  & .order-preview-leverage label { font-weight: 500; }
+  & .order-preview-leverage-current { display: flex; justify-content: space-between; gap: 12px; border-radius: 8px; background: var(--ticket-field); padding: 12px; }
+  & .order-preview-leverage-current strong { color: var(--ticket-text); }
+  & .order-preview-leverage-field { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 40px; background: var(--ticket-field); border-radius: 8px; }
+  & .order-preview-leverage-field > span { padding-inline-start: 10px; color: var(--ticket-muted); }
+  & .order-preview-leverage-value { display: flex; align-items: center; gap: 3px; }
+  & .order-preview-leverage-value input { width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+  & .order-preview-steppers { display: flex; align-self: stretch; justify-self: end; flex-direction: column; width: 29px; border-inline-start: 1px solid var(--ticket-border); }
+  & .order-preview-steppers button { flex: 1; color: var(--ticket-muted); line-height: 1; text-align: center; }
+  & .order-preview-steppers button + button { border-top: 1px solid var(--ticket-border); }
+  & .order-preview-leverage .order-preview-rail { margin-top: 8px; }
+  & .order-preview-steps { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px; color: var(--ticket-muted); font-size: 12px; }
+  & .order-preview-steps button:is([aria-pressed="true"], :hover) { color: var(--ticket-text); }
+  & .order-preview-leverage dl { margin-bottom: 12px; }
+  & .order-preview-leverage dl > div { align-items: center; }
+  & .order-preview-leverage dd { flex: none; }
+  & .order-preview-unit-options { display: grid; gap: 16px; margin-top: 16px; }
+  & .order-preview-unit-options button { display: grid; gap: 2px; padding: 12px 16px; text-align: start; }
+  & .order-preview-unit-options button[data-unit="margin"] { min-height: 96px; }
+  & .order-preview-unit-options button[data-unit="notional"] { min-height: 78px; }
+  & :is(.order-preview-unit-options p, .order-preview-unit-detail, .order-preview-margin-detail) { color: var(--ticket-muted); font-size: 12px; font-weight: 400; }
+  & .order-preview-setting-issue { margin-top: 12px; border: 1px solid var(--ticket-border); border-radius: 8px; padding: 8px 12px; background: var(--ticket-field); font-size: 12px; }
+}
+
+@media (min-width: 917px) {
+  .order-preview[data-market="futures"] .order-preview-margin-options button:first-child { order: 1; }
+}
+@media (max-width: 916px) {
+  .order-preview[data-market="spot"] .order-preview-field { min-height: 44px; border-color: var(--border); border-radius: 8px; background: var(--color-006); }
+  .order-preview[data-market="spot"] .order-preview-field:focus-within { border-color: var(--primary); }
+  .order-preview[data-market="spot"] .order-preview-field:has(input[aria-invalid="true"]):not(:focus-within) { border-color: var(--color-004); }
+  :root:not([data-theme="light"]) .muani-futures-terminal .order-preview-submissions button[data-side="Short"] { background: #f45f4f; }
+  :is(.order-preview[data-market="futures"], .fa-position-leverage) {
+    & :is(.order-preview-heading, .order-preview-tabs, .order-preview-account, .order-preview-margin-notes) { display: none; }
+    & :is(.order-preview-toolbar, .order-preview-form) { padding-inline: 16px 2px; }
+    & .order-preview-toolbar { padding-top: 3px; }
+    & .order-preview-settings button { min-height: 44px; }
+    & .order-preview-settings button:last-child { flex: 0 0 44px; }
+    & .order-preview-position button { min-height: 44px; font-size: 13px; }
+    & .order-preview-select { position: relative; display: flex; align-items: center; margin: 8px 2px 0 16px; }
+    & .order-preview-kind-info { position: absolute; inset-inline-start: 10px; color: var(--ticket-muted); pointer-events: none; }
+    & .order-preview-select .funding-picker { --picker-height: 44px; --picker-font: 12px; --picker-radius: 8px; --picker-indent: 30px; --picker-end: 8px; --picker-icon: 14px; border-color: var(--ticket-border); background-color: var(--ticket-field); -webkit-tap-highlight-color: transparent; }
+    & .order-preview-select .funding-picker:open { background-color: var(--header-selected); }
+    & .order-preview-select select:focus-visible { outline-offset: -2px; }
+    & .order-preview-form { padding-top: 0; }
+    & .order-preview-form > .order-preview-number { margin-top: 8px; }
+    & .order-preview-number { gap: 4px; }
+    & .order-preview-number > label { font-weight: 500; overflow-wrap: anywhere; }
+    & .order-preview-number .order-preview-field { min-height: 44px; }
+    & .order-preview-number .order-preview-field:focus-within { border-color: var(--ticket-focus); }
+    & .order-preview-number .order-preview-field input { font-size: max(14px, 1em); font-variant-numeric: tabular-nums; }
+    & .order-preview-field .order-preview-steppers { display: none; }
+    & .order-preview-form > .order-preview-number[data-kind="amount"] input::placeholder { color: var(--ticket-muted); }
+    & .order-preview-number[data-kind="amount"] .order-preview-field button { min-width: 44px; justify-content: flex-end; }
+    & .order-preview-protection { min-height: 44px; }
+    & .order-preview-range { height: 32px; }
+    & .order-preview-size { margin-top: 12px; }
+    & .order-preview-entry-estimates { order: 2; margin-top: 8px; }
+    & .order-preview-entry-estimates[data-has-size="false"] { display: none; }
+    & .order-preview-form > .order-preview-available { order: 1; flex-wrap: wrap; margin-top: 8px; }
+    & :is(.order-preview-submissions, .order-preview-access) { order: 3; }
+    & .order-preview-submissions { flex-direction: column; gap: 8px; margin-top: 4px; }
+    & .order-preview-submissions > div { flex-direction: column-reverse; gap: 4px; }
+    & .order-preview-submissions button { min-height: 40px; }
+    & .order-preview-result { order: 4; }
+    & .order-preview-confirm { inset: auto 0 0; margin: 0; width: 100%; max-width: 100%; max-height: calc(100dvh - 20px); padding: 28px 16px calc(24px + env(safe-area-inset-bottom)); border-radius: 16px 16px 0 0; }
+    & .order-preview-confirm::before { content: ""; position: absolute; top: 6px; left: 50%; translate: -50%; width: 40px; height: 4px; border-radius: 12px; background: var(--ticket-handle); }
+    & .order-preview-dismiss { inset: 20px 4px auto auto; width: 44px; height: 44px; }
+    & .order-preview-confirm[data-kind="margin"] { min-height: min(510px, calc(100dvh - 20px)); }
+    & .order-preview-confirm[data-kind="leverage"] { min-height: min(340px, calc(100dvh - 20px)); padding-block: 28px calc(24px + env(safe-area-inset-bottom)); }
+    & .order-preview-margin-options { flex-direction: column; gap: 16px; }
+    & .order-preview-margin-options button { display: grid; align-content: start; flex: auto; min-height: 112px; padding: 16px; text-align: start; font-size: 16px; }
+    & .order-preview-margin-options button:last-child { min-height: 164px; }
+    & .order-preview-margin-detail { display: block; margin-top: 6px; }
+    & .order-preview-leverage .order-preview-rail { margin-top: 12px; }
+  }
+}
+
+@media (max-width: 916px) and (prefers-reduced-motion: no-preference) {
+  :is(.order-preview[data-market="futures"], .fa-position-leverage) .order-preview-confirm[open] { animation: order-preview-sheet-in .23s cubic-bezier(.2,.75,.25,1); }
+  @keyframes order-preview-sheet-in { from { transform: translateY(100%); } }
+}

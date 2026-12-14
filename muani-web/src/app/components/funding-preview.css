@@ -1,0 +1,47 @@
+.funding-preview {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: calc(100dvh - 3.5rem);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.funding-preview :is(a, button, select, input, summary, [tabindex]):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.funding-preview .funding-nav {
+  position: sticky;
+  top: 3.5rem;
+  align-self: start;
+  display: grid;
+  gap: 8px;
+  padding: 24px 0 24px 24px;
+}
+.funding-preview .funding-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding-inline: 16px;
+  border-radius: var(--radius-003);
+}
+.funding-preview .funding-nav a:is(:hover, [aria-current="page"]) { background: var(--color-005); }
+.funding-preview .funding-nav [aria-current="page"] { font-weight: 600; }
+.funding-preview svg { flex: none; }
+.funding-preview .funding-body { min-width: 0; padding: 32px 32px 48px; }
+.funding-preview .funding-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 13px; }
+.funding-preview .funding-crumb [aria-current="page"] { color: var(--foreground); }
+.funding-preview .funding-crumb a:hover { text-decoration: underline; }
+
+.funding-preview .funding-mobile { display: none; }
+@media (max-width: 916px) {
+  .funding-preview { display: block; }
+  .funding-preview > .funding-nav { display: none; }
+  .funding-preview .funding-mobile { display: flex; align-items: center; justify-content: space-between; padding-inline: 16px; border-bottom: 1px solid var(--border); font-size: 16px; font-weight: 600; }
+  .funding-mobile > a { display: flex; align-items: center; min-height: 44px; }
+  .funding-mobile details { position: relative; }
+  .funding-mobile summary { display: grid; place-items: center; width: 44px; height: 44px; list-style: none; cursor: pointer; }
+  .funding-mobile summary::-webkit-details-marker { display: none; }
+  .funding-mobile .funding-nav { position: absolute; inset: calc(100% + 4px) 0 auto auto; z-index: 2; width: min(216px, calc(100vw - 32px)); padding: 4px; gap: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--header-panel); font-size: 14px; font-weight: 400; }
+  .funding-mobile .funding-nav a { min-height: 44px; }
+  .funding-preview .funding-body { padding: 24px 16px 44px; }
+}

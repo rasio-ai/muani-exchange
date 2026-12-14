@@ -1,0 +1,57 @@
+package com.rasio.shared.entity;
+
+import com.rasio.shared.constant.BooleanEnum;
+import com.rasio.shared.constant.CertifiedBusinessStatus;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import lombok.Builder;
+import lombok.Data;
+import lombok.ToString;
+import org.hibernate.annotations.CreationTimestamp;
+
+import javax.persistence.*;
+import java.util.Date;
+
+@Data
+@Entity
+@Table(name="bussiness_cancel_apply")
+@ToString
+public class BusinessCancelApply {
+
+    public BusinessCancelApply(){}
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id ;
+
+    @ManyToOne
+    @JoinColumn(name="member_id")
+    private Member member;
+
+    @Enumerated(value = EnumType.ORDINAL)
+    private CertifiedBusinessStatus status ;
+
+    private String depositRecordId ;
+
+    @CreationTimestamp
+    @JsonFormat(timezone = "GMT+8",pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date cancelApplyTime ;
+
+    @JsonFormat(timezone = "GMT+8",pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date handleTime ;
+
+    /**
+     * Alasan penarikan dana jaminan
+     *
+     */
+    private String reason ;
+
+    /**
+     * Alasan pengajuan ditolak saat ditinjau
+     */
+    private String detail ;
+
+    @Transient
+    private DepositRecord depositRecord ;
+}

@@ -1,0 +1,43 @@
+.cn0{height:100%;display:block;color:var(--foreground);font-family:Inter, "Inter Fallback";font-size:16px;font-weight:400;font-style:normal;line-height:24px;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;white-space:normal;word-break:normal;overflow-wrap:normal;text-indent:0px;text-shadow:none;font-variant-caps:normal;font-feature-settings:normal;list-style-position:outside;writing-mode:horizontal-tb;direction:ltr;background-color:var(--background)}
+/* Rasio numbered these tokens independently for Markets. Keep them route-local. */
+.markets-page {
+  --color-001: rgb(212, 212, 212);
+  --color-002: rgb(229, 62, 62);
+  --color-003: rgb(16, 18, 20);
+  --color-004: rgb(34, 37, 42);
+  --color-005: rgb(37, 167, 100);
+  --color-006: rgb(255, 161, 10);
+  --clr-0: transparent;
+  --accent: rgb(3, 35, 84);
+}
+@keyframes scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+@media (width < 1024px) {
+  #market-compact { width: 100%; }
+  #market-compact :is(th, td) { width: 50%; }
+}
+@media (width < 400px) {
+  #market-compact th button { height: auto; text-align: inherit; }
+  #market-compact th:last-child > div { height: auto; }
+  #market-compact th:last-child { padding-inline-start: 8px; text-align: right; }
+}
+@media (width >= 1024px) {
+  #market-compact { display: none; }
+  #market-wide { display: table; }
+}
+@media (hover: hover) {
+  .markets-page tbody tr:hover td { background-color: var(--color-003); }
+}
+
+@media (max-width: 571px) {
+[data-rasio-id="style-div"]{background-image:linear-gradient(to left in oklab, rgb(2, 2, 3) 40%, rgba(0, 0, 0, 0) 100%)}
+}
+.markets-search:hover { border-color: var(--border); }
+.markets-search:focus-within { border-color: var(--primary); }
+.markets-search input:focus-visible { outline: none; }
+.markets-search input::placeholder { color: var(--muted-foreground); opacity: 1; }
+@media (max-width: 571px) {
+[data-rasio-id="style-div-2"]{background-image:linear-gradient(to left in oklab, rgb(2, 2, 3) 40%, rgba(0, 0, 0, 0) 100%)}
+}

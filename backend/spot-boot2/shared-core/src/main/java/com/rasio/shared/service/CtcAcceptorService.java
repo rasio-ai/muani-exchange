@@ -1,0 +1,48 @@
+package com.rasio.shared.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import com.rasio.shared.dao.CtcAcceptorDao;
+import com.rasio.shared.entity.CtcAcceptor;
+import com.rasio.shared.entity.Member;
+import com.rasio.shared.service.Base.BaseService;
+import com.querydsl.core.types.Predicate;
+
+@Service
+public class CtcAcceptorService extends BaseService {
+	@Autowired
+    private CtcAcceptorDao ctcAcceptorDao;
+	
+	public CtcAcceptor findOne(Long id) {
+		return ctcAcceptorDao.findById(id).orElse(null);
+	}
+	
+    public CtcAcceptor save(CtcAcceptor acceptor) {
+        return ctcAcceptorDao.save(acceptor);
+    }
+
+    public CtcAcceptor saveAndFlush(CtcAcceptor acceptor) {
+        return ctcAcceptorDao.saveAndFlush(acceptor);
+    }
+    
+    public CtcAcceptor findById(Long id) {
+        return ctcAcceptorDao.findById(id).orElse(null);
+    }
+    
+    public List<CtcAcceptor> findByStatus(int status) {
+        return ctcAcceptorDao.findAllByStatus(status);
+    }
+    
+    public Page<CtcAcceptor> findAll(Predicate predicate, Pageable pageable){
+    	return ctcAcceptorDao.findAll(predicate, pageable);
+    }
+
+	public List<CtcAcceptor> findByMember(Member acceptor) {
+		return ctcAcceptorDao.findAllByMember(acceptor);
+	}
+}

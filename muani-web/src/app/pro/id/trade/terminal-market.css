@@ -1,0 +1,19 @@
+/* Market header geometry shared by Futures and CFD. */
+.terminal-market { height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 22px; white-space: nowrap; }
+.terminal-pair { display: flex; flex: none; align-items: center; gap: 6px; font-size: 16px; }
+.terminal-pair-trigger { display: inline-flex; align-items: center; min-height: 44px; }
+.terminal-pair strong { font-weight: 600; }
+.terminal-pair-trigger .market-picker-chevron, .terminal-stat small { color: var(--terminal-muted, var(--muted-foreground)); }
+.terminal-quote { display: flex; flex: 1; min-width: 0; }
+.terminal-last { font-size: 16px; font-weight: 600; }
+:is(.terminal-stat small, .terminal-stat span) { display: block; }
+.terminal-stats { display: flex; align-items: center; gap: 20px; }
+
+@media (width > 916px) {
+  .terminal-market { height: 48px; gap: 16px; padding: 0 4px 0 0; }
+  .terminal-pair { height: 100%; padding-inline: 16px; border-inline-end: 1px solid var(--terminal-line, var(--border)); }
+  .terminal-quote .terminal-scroll-row > :first-child[aria-disabled="true"] { display: none; }
+  :is(.terminal-pair-trigger, .terminal-last, .terminal-stats) { font-family: var(--font-body), sans-serif; }
+  .terminal-stat span { font-size: 12px; line-height: 16px; font-weight: 600; }
+  .terminal-stat small { margin-bottom: 2px; font-size: 10px; line-height: 14px; }
+}

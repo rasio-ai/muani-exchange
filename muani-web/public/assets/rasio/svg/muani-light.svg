@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="100%" height="100%">
+  <defs>
+    <linearGradient id="muani-n-grad-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="50%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#F87171" />
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 40 125 L 40 35 L 85 95 L 130 35 L 130 125" stroke="#FAFAFA" />
+
+    
+    <path d="M 180 35 L 180 88 C 180 112, 198 125, 222 125 C 246 125, 264 112, 264 88 L 264 35" stroke="#FAFAFA" />
+
+    
+    <path d="M 310 125 L 352 35 L 394 125" stroke="#FAFAFA" />
+    <line x1="324" y1="96" x2="380" y2="96" stroke="#FAFAFA" />
+
+    
+    <path d="M 442 134 L 442 72 C 442 48, 460 35, 484 35 C 508 35, 526 48, 526 72 L 526 134" stroke="url(#muani-n-grad-dark)" stroke-linecap="butt" />
+
+    
+    <line x1="576" y1="35" x2="576" y2="125" stroke="#FAFAFA" />
+  </g>
+</svg>

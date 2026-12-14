@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Reaktor Spot Boot 2 (JDK 21 + Maven 3.9.x). Platform: Spring Boot 2.7.18 + Spring Cloud 2021.0.9.
+     Jalankan dari root backend: mvn -f spot-boot2/pom.xml clean install -DskipTests
+     Kedua reaktor membaca ${user.dir}/config. Reaktor legacy tetap di backend/pom.xml.
+     ponytail: parent = spring-boot-starter-parent:2.7.18 (BUKAN sekadar import BOM) agar delimiter filtering resource `@key@`
+     (useDefaultDelimiters=false) dan pluginManagement Boot tetap; starter-parent sudah meng-import spring-boot-dependencies:2.7.18. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.rasio</groupId>
+	<artifactId>rasio-parent-2</artifactId>
+	<version>2.0</version>
+	<packaging>pom</packaging>
+	<name>${project.artifactId}</name>
+
+	<modules>
+        <module>shared-core</module>
+        <module>spot-trading-core</module>
+        <module>spot-matching-engine</module>
+    </modules>
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>2.7.18</version>
+		<relativePath />
+	</parent>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<spring-cloud.version>2021.0.9</spring-cloud.version>
+		<spring-boot_version>2.7.18</spring-boot_version>
+		<!-- Druid 1.1.22 -> 1.2.x (Boot 2 autoconfig; keluarga druid-spring-boot-starter). Tidak dikelola BOM Boot. -->
+		<druid_version>1.2.20</druid_version>
+		<!-- override properti BOM Boot 2.7.18 (mysql-connector-java 8.0.33 -> 8.0.23; keputusan user) -->
+		<mysql.version>8.0.23</mysql.version>
+		<!-- TODO S3: 125 error Spring Data API di core (findOne/delete/exists(id), new PageRequest/Sort, Optional findById); daftar di plans/e2a-s2-springdata-errors.txt, referensi perbaikan mekanis di plans/e2a-s2-s3-reference.diff.
+		     TODO S5: use-new-id-generator-mappings=false, server.servlet.context-path, ip-address, compatibility-verifier.enabled=false, spring.mvc.pathmatch, auth (SmartHttpSessionStrategy), RedisCacheConfig serializer, Lettuce pool props, ES RestClient.
+		     Querydsl 4.4.0 (javax; keputusan user). JANGAN override `querydsl.version`: properti itu dipakai spring-boot-dependencies untuk
+		     meng-import com.querydsl:querydsl-bom:${querydsl.version}, dan querydsl-bom:4.4.0 TIDAK ADA (BOM baru ada sejak 5.0.0) -> build gagal.
+		     Maka properti terpisah + pin artefak di dependencyManagement di bawah. -->
+		<querydsl4.version>4.4.0</querydsl4.version>
+		<commons-fileupload_version>1.3</commons-fileupload_version>
+		<commons-beanutils_version>1.8.3</commons-beanutils_version>
+		<commons-lang3_version>3.4</commons-lang3_version>
+		<commons-logging_version>1.1.3</commons-logging_version>
+		<commons-collections_version>3.2</commons-collections_version>
+		<fastjson_version>1.2.83</fastjson_version>
+		<maven-compiler-plugin.version>3.11.0</maven-compiler-plugin.version>
+		<maven-surefire-plugin.version>3.2.5</maven-surefire-plugin.version>
+	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-dependencies</artifactId>
+				<version>${spring-cloud.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.querydsl</groupId>
+				<artifactId>querydsl-core</artifactId>
+				<version>${querydsl4.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.querydsl</groupId>
+				<artifactId>querydsl-jpa</artifactId>
+				<version>${querydsl4.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.querydsl</groupId>
+				<artifactId>querydsl-apt</artifactId>
+				<version>${querydsl4.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.alibaba</groupId>
+				<artifactId>druid-spring-boot-starter</artifactId>
+				<version>${druid_version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-test</artifactId>
+				<version>${spring-boot_version}</version>
+				<scope>test</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-devtools</artifactId>
+				<version>${spring-boot_version}</version>
+				<scope>runtime</scope>
+			</dependency>
+			<dependency>
+				<!-- Boot 2.7.18 mengelola com.mysql:mysql-connector-j, bukan mysql:mysql-connector-java -> pin eksplisit 8.0.23 (keputusan user). -->
+				<groupId>mysql</groupId>
+				<artifactId>mysql-connector-java</artifactId>
+				<version>${mysql.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>commons-fileupload</groupId>
+				<artifactId>commons-fileupload</artifactId>
+				<version>${commons-fileupload_version}</version>
+			</dependency>
+			<dependency>
+				<groupId>commons-beanutils</groupId>
+				<artifactId>commons-beanutils-core</artifactId>
+				<version>${commons-beanutils_version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-lang3</artifactId>
+				<version>${commons-lang3_version}</version>
+			</dependency>
+			<dependency>
+				<groupId>commons-logging</groupId>
+				<artifactId>commons-logging</artifactId>
+				<version>${commons-logging_version}</version>
+			</dependency>
+			<dependency>
+				<groupId>commons-collections</groupId>
+				<artifactId>commons-collections</artifactId>
+				<version>${commons-collections_version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.alibaba</groupId>
+				<artifactId>fastjson</artifactId>
+				<version>${fastjson_version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<profiles>
+		<profile>
+			<id>dev</id>
+			<properties>
+				<project.profile>application-dev</project.profile>
+			</properties>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
+		</profile>
+		<profile>
+			<id>test</id>
+			<properties>
+				<project.profile>application-test</project.profile>
+			</properties>
+		</profile>
+		<profile>
+			<id>prod</id>
+			<properties>
+				<project.profile>application-prod</project.profile>
+			</properties>
+		</profile>
+	</profiles>
+
+	<build>
+		<finalName>${project.artifactId}</finalName>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+				<filtering>true</filtering>
+				<includes>
+					<include>**/*.xml</include>
+                <include>**/*.proto</include>
+                <include>**/*.ftl</include>
+                <include>**/*.txt</include>
+                <include>**/*.html</include>
+				</includes>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>${maven-surefire-plugin.version}</version>
+				<configuration>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>${maven-compiler-plugin.version}</version>
+				<configuration>
+					<!-- ponytail: release 8 selama sumber masih kompatibel JDK 8; naik ke 17 = keputusan #6. -->
+					<release>8</release>
+					<!-- S2: javac default memotong di 100 error -> naikkan agar hitungan Spring Data (S3) terlihat utuh. -->
+					<compilerArgs>
+						<arg>-Xmaxerrs</arg>
+						<arg>5000</arg>
+					</compilerArgs>
+					<!-- Lombok + Querydsl JPA sebagai annotation processor (pengganti apt-maven-plugin 1.1.3 yang butuh tools.jar). -->
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+						<path>
+							<groupId>com.querydsl</groupId>
+							<artifactId>querydsl-apt</artifactId>
+							<version>${querydsl4.version}</version>
+							<classifier>jpa</classifier>
+						</path>
+						<path>
+							<!-- querydsl-apt memakai javax.annotation.Generated yang hilang dari JDK 11+ -->
+							<groupId>javax.annotation</groupId>
+							<artifactId>javax.annotation-api</artifactId>
+							<version>1.3.2</version>
+						</path>
+						<path>
+							<!-- S2: pengganti hibernate-jpa-2.1-api (Hibernate 5.6 = JPA 2.2, namespace javax) -->
+							<groupId>jakarta.persistence</groupId>
+							<artifactId>jakarta.persistence-api</artifactId>
+							<version>2.2.3</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>properties-maven-plugin</artifactId>
+				<version>1.0.0</version>
+				<executions>
+					<execution>
+						<phase>initialize</phase>
+						<goals>
+							<goal>read-project-properties</goal>
+						</goals>
+						<configuration>
+							<!-- ponytail: quiet=false (lama: true) agar salah direktori kerja GAGAL keras, bukan @key@ kosong diam-diam. -->
+							<quiet>false</quiet>
+							<files>
+								<file>${user.dir}/config/${project.profile}.properties</file>
+							</files>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

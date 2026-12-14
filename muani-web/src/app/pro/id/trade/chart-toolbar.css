@@ -1,0 +1,6 @@
+.terminal-scroll-row { display: flex; flex: 1; min-width: 0; align-items: stretch; }
+.terminal-chart-bar { display: flex; align-items: center; gap: 8px; min-height: 36px; flex: none; padding-inline-end: 8px; border-bottom: 1px solid var(--border); color: var(--muted-foreground); font: 14px/20px var(--font-body), sans-serif; white-space: nowrap; }
+.terminal-chart-bar .terminal-scroll-row { align-self: stretch; align-items: center; }
+.terminal-chart-bar .terminal-scroll-row > button[aria-disabled="true"]:first-child { width: 8px; }
+.terminal-ma-toggle { min-width: 36px; align-self: stretch; padding-inline: 6px; font-size: 12px; font-weight: 600; }
+.terminal-ma-toggle:is(:hover, [aria-pressed="true"]) { color: var(--foreground); }

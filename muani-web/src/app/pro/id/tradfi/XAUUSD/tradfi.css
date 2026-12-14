@@ -1,0 +1,149 @@
+@import "../../trade/terminal-market.css";
+
+/* TradFi grid, ticket and mobile ordering from the supplied instrument terminal. */
+.muani-tradfi {
+  --tf-rail: clamp(270px, 25%, 360px);
+  --tf-stage: 600px;
+  --tf-line: color-mix(in srgb, var(--border) 78%, transparent);
+  --tf-field: var(--color-005);
+  --terminal-line: var(--tf-line);
+  display: grid;
+  grid-template: "market ticket" auto "chart ticket" var(--tf-stage) "activity ticket" minmax(476px,auto) "footer footer" auto / minmax(0,1fr) var(--tf-rail);
+  column-gap: 1px;
+  border-top: 1px solid var(--tf-line);
+  background: var(--tf-line);
+  color: var(--foreground);
+  font: 400 14px/1.38 Inter, Arial, sans-serif;
+}
+.muani-tradfi[data-expanded] { --tf-stage: max(600px, calc(100dvh - 114px)); }
+.muani-tradfi > :is(section, aside, .tf-footer) { min-width: 0; min-height: 0; background: var(--background); }
+.muani-tradfi :is(button, a, select, [tabindex]):focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.muani-tradfi :is([id], [tabindex="-1"]) { scroll-margin-top: 60px; }
+.tf-market-types, .tf-views, .tf-swap, .tf-chart-trade, .tf-phone-nav { display: none; }
+.tf-market { grid-area: market; border-bottom: 1px solid var(--tf-line); }
+.tf-market .terminal-stats { font-variant-numeric: tabular-nums; }
+.tf-market .terminal-pair-trigger { cursor: pointer; }
+.tf-badge { display: inline-block; padding: 0 4px; border: 1px solid var(--tf-line); border-radius: 4px; color: var(--muted-foreground); font-size: 10px; white-space: nowrap; }
+.tf-mark { display: block; line-height: 18px; }
+
+.tf-chart { grid-area: chart; display: flex; flex-direction: column; }
+.tf-tabs { display: flex; flex: none; min-height: 40px; gap: 16px; overflow-x: auto; scrollbar-width: none; padding-inline: 16px; border-bottom: 1px solid var(--tf-line); }
+.tf-tabs button, .tf-kinds button { position: relative; flex: none; white-space: nowrap; color: var(--muted-foreground); }
+.tf-tabs button:is([aria-selected="true"], :hover), .tf-kinds button:is([aria-pressed="true"], :hover) { color: var(--foreground); }
+.tf-tabs button[aria-selected="true"] { font-weight: 600; }
+.tf-tabs button[aria-selected="true"]::after, .tf-kinds button[aria-pressed="true"]::after { position: absolute; inset: auto auto 0 50%; translate: -50% 0; width: 16px; height: 3px; border-radius: 2px; background: currentColor; content: ""; }
+.tf-chart-panel { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.tf-chart-tools { display: flex; flex: none; align-self: stretch; gap: 2px; }
+.tf-chart-tools button { display: grid; place-items: center; min-width: 36px; padding-inline: 6px; font-size: 12px; }
+.tf-chart-tools button:is(:hover, [aria-pressed="true"]) { color: var(--foreground); }
+.tf-frame { position: relative; flex: 1; min-height: 0; }
+.tf-chart-note { flex: none; padding: 5px 12px; border-top: 1px solid var(--tf-line); color: var(--muted-foreground); font-size: 11px; }
+.tf-chart-info { flex: 1; min-height: 0; overflow: auto; padding: 20px 16px; }
+.tf-chart-info h2 { font-size: 16px; font-weight: 600; }
+.tf-chart-info p { max-width: 64ch; margin-top: 8px; color: var(--muted-foreground); }
+.tf-chart-info dl { max-width: 480px; margin-top: 16px; border-top: 1px solid var(--tf-line); }
+.tf-chart-info dl > div { display: flex; justify-content: space-between; gap: 8px; padding-block: 8px; border-bottom: 1px solid var(--tf-line); }
+.tf-chart-info dt { color: var(--muted-foreground); }
+
+.tf-ticket { grid-area: ticket; font-size: 13px; font-variant-numeric: tabular-nums; }
+.tf-ticket-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 51px; padding-inline: 16px; }
+.tf-ticket-head h2 { font-size: 14px; font-weight: 500; }
+.tf-ticket-fields { display: grid; gap: 8px; padding: 4px 16px 14px; }
+.tf-sides, .tf-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.tf-sides button { --tf-side: var(--accent); --tf-well: var(--color-008); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; height: 56px; padding-inline: 8px; border: 1px solid var(--tf-line); border-radius: 8px 0 0 8px; color: var(--tf-side); font-size: 12px; }
+.tf-sides button:last-child { --tf-side: var(--color-004); --tf-well: var(--color-007); align-items: flex-end; border-radius: 0 8px 8px 0; }
+.tf-sides button:is([aria-pressed="true"], :hover) { border-color: currentColor; background: var(--tf-well); }
+.tf-sides button > span { color: var(--foreground); font-weight: 500; }
+.tf-sides strong { font-size: 16px; }
+.tf-kind-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin: 3px 0 6px; }
+.tf-kinds { display: flex; gap: 16px; }
+.tf-kinds button { min-height: 40px; font-size: 14px; font-weight: 500; }
+.tf-kinds button[aria-pressed="true"]::after { height: 2px; }
+.tf-price-row { display: flex; align-items: end; gap: 6px; }
+.tf-field { display: grid; flex: 1; min-width: 0; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto 40px; row-gap: 5px; color: var(--muted-foreground); font-size: 12px; line-height: 18px; }
+.tf-field > span { grid-column: 1 / -1; }
+.tf-field input { width: 100%; min-width: 0; padding-inline: 9px; border-radius: 8px; background: var(--tf-field); }
+.tf-field input[readonly] { color: var(--foreground); }
+.tf-field input::placeholder { color: var(--muted-foreground); opacity: 1; }
+.tf-field:has(small) input { border-radius: 8px 0 0 8px; }
+.tf-field small { display: flex; align-items: center; padding-inline: 9px; border-radius: 0 8px 8px 0; background: var(--tf-field); }
+.tf-tiny { min-height: 24px; padding-inline: 6px; border-radius: 5px; background: var(--tf-field); font-size: 12px; }
+.tf-price-row .tf-tiny { height: 40px; }
+.tf-lot-controls, .tf-specs > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-height: 24px; font-size: 12px; }
+.tf-lot-controls > span { white-space: nowrap; }
+.tf-specs, .tf-protection, .tf-ticket-note { color: var(--muted-foreground); }
+.tf-specs dd { color: var(--foreground); }
+.tf-protection { display: flex; align-items: center; gap: 6px; min-height: 25px; font-size: 12px; }
+.tf-protection input { width: 16px; height: 16px; }
+.tf-actions { grid-template-columns: minmax(0,1fr); gap: 8px; margin-top: 28px; }
+.tf-actions button, .tf-dialog-close { min-height: 40px; padding: 0 8px; border-radius: 8px; background: var(--tf-field); text-align: center; font-weight: 600; }
+.tf-info:hover, .tf-dialog-close:hover { background: var(--header-hover); }
+.tf-ticket :disabled { color: var(--muted-foreground); cursor: not-allowed; }
+.tf-ticket-note { font-size: 11px; }
+
+.tf-activity { grid-area: activity; border-top: 1px solid var(--tf-line); }
+.tf-activity .tf-tabs { min-height: 41px; }
+.tf-empty { display: grid; align-content: center; justify-items: center; gap: 6px; min-height: 245px; padding: 16px; color: var(--muted-foreground); text-align: center; font-size: 12px; }
+.tf-empty strong { color: var(--foreground); font-weight: 600; }
+.tf-frame > .tf-empty { height: 100%; }
+.tf-empty button { min-height: 40px; color: var(--primary); text-decoration: underline; }
+.tf-footer { grid-area: footer; display: flex; justify-content: space-between; align-items: center; min-height: 28px; padding: 4px 12px; border-top: 1px solid var(--tf-line); color: var(--muted-foreground); font-size: 11px; }
+.tf-footer select { min-height: 24px; margin-inline-start: 4px; padding-inline: 4px; border-radius: 3px; background: var(--tf-field); color: var(--foreground); }
+.muani-tradfi .tf-details { width: min(436px, calc(100% - 32px)); padding: 20px; border-radius: 12px; }
+.tf-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tf-dialog-head button { flex: none; width: 36px; height: 36px; border-radius: 8px; text-align: center; color: var(--muted-foreground); font-size: 22px; }
+.tf-dialog-head button:hover { background: var(--tf-field); }
+.tf-details p { color: var(--muted-foreground); }
+.tf-details .tf-dialog-close { width: 100%; margin-top: 12px; }
+
+@media (width >= 1681px) { .muani-tradfi { --tf-rail: 400px; } }
+@media (width > 916px) {
+  .muani-tradfi[data-rail="left"] { grid-template-columns: var(--tf-rail) minmax(0,1fr); grid-template-areas: "ticket market" "ticket chart" "ticket activity" "footer footer"; }
+}
+@media (width <= 916px) {
+  .muani-tradfi { grid-template: "market" auto "ticket" auto "activity" minmax(200px,auto) "footer" auto / minmax(0,1fr); gap: 0; padding-bottom: calc(80px + env(safe-area-inset-bottom)); background: var(--background); }
+  .muani-tradfi[data-view="chart"] { grid-template-areas: "market" "chart" "activity" "footer"; }
+  .muani-tradfi[data-view="trade"] .tf-chart, .muani-tradfi[data-view="chart"] .tf-ticket { display: none; }
+  .tf-market-types { display: flex; align-items: center; gap: 10px; min-height: 50px; padding-inline: 16px; border-bottom: 1px solid var(--tf-line); color: var(--muted-foreground); font-size: 14px; font-weight: 600; }
+  .tf-market-types [aria-current="page"] { color: var(--foreground); }
+  .tf-market-types .tf-badge { margin-inline-start: auto; }
+  .tf-market .terminal-market { height: auto; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; padding: 4px 16px; }
+  .tf-market .terminal-pair-trigger img, .tf-market .terminal-pair > .tf-badge { display: none; }
+  .tf-views { display: flex; flex: none; gap: 2px; width: 155px; min-height: 36px; padding: 2px; border-radius: 7px; background: var(--tf-field); }
+  .tf-views button { flex: 1; padding-inline: 4px; border-radius: 5px; text-align: center; color: var(--muted-foreground); font-size: 12px; white-space: nowrap; }
+  .tf-views button:first-child { flex: 1.7; }
+  .tf-views button[aria-pressed="true"], .tf-kinds button[aria-pressed="true"] { background: var(--header-selected); color: var(--foreground); }
+  .tf-market .terminal-quote { flex: 0 0 100%; padding-block: 4px; }
+  .muani-tradfi[data-view="trade"] .terminal-quote { display: none; }
+  .tf-chart-panel { flex: none; }
+  .tf-chart-panel .terminal-chart-bar { flex-wrap: wrap; gap: 0 4px; padding-inline-end: 4px; }
+  .tf-chart-panel .terminal-scroll-row { flex: 0 0 100%; min-height: 44px; }
+  .tf-chart-panel .terminal-scroll-row button { min-height: 44px; }
+  .tf-chart-panel .spot-chart-views { margin-inline-start: 0; padding-inline-start: 0; }
+  .tf-chart-panel .spot-chart-views select { width: 106px; }
+  .tf-chart-tools { margin-inline-start: auto; }
+  .tf-chart-tools button { min-width: 44px; min-height: 44px; }
+  .tf-frame { flex: none; height: clamp(280px, 71vw, 548px); }
+  .tf-frame:has(.spot-tv-reference) { min-height: 360px; }
+  .muani-tradfi[data-expanded] .tf-frame { height: max(100vw, calc(100dvh - 190px)); }
+  .tf-chart-info { min-height: 225px; }
+  .tf-chart-trade { display: block; width: calc(100% - 32px); min-height: 42px; margin: 12px 16px 0; border-radius: 8px; background: var(--tf-field); text-align: center; }
+  .tf-ticket-head { display: none; }
+  .tf-ticket-fields { padding-block: 12px 32px; }
+  .tf-kind-row { grid-row: 1; min-height: 28px; margin: 0; }
+  .tf-kinds { gap: 0; padding: 2px; border-radius: 8px; background: var(--tf-field); }
+  .tf-kinds button { min-height: 28px; padding-inline: 12px; border-radius: 6px; font-weight: 400; }
+  .tf-kinds button::after { display: none; }
+  .tf-swap { display: grid; min-height: 30px; text-align: end; font-size: 11px; line-height: 14px; color: var(--muted-foreground); }
+  .tf-swap strong { color: var(--foreground); font-weight: 500; }
+  .tf-lot { grid-template-rows: 40px; }
+  .tf-lot > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tf-actions { margin-top: 4px; }
+  .tf-activity { margin-top: 8px; }
+  .tf-activity .tf-empty { min-height: 220px; }
+  .tf-footer label { display: none; }
+  .tf-phone-nav { position: fixed; z-index: 60; inset: auto 0 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-items: center; min-height: calc(80px + env(safe-area-inset-bottom)); padding: 8px 0 calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--tf-line); background: var(--header-panel); }
+  .tf-phone-nav a { display: grid; place-content: center; justify-items: center; gap: 3px; min-height: 44px; color: var(--muted-foreground); font-size: 10px; }
+  .tf-phone-nav a[aria-current="page"] { color: var(--foreground); font-weight: 600; }
+  .muani-tradfi .tf-details { inset: auto 0 0; width: 100%; max-width: none; margin: 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom)); border-radius: 16px 16px 0 0; }
+}

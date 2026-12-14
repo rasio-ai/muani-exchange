@@ -1,0 +1,186 @@
+/* Geometry follows the supplied Launchpool CSS; product states use Muani tokens and data. */
+.muani-lab {
+  --lab-line: color-mix(in srgb, var(--border) 72%, transparent);
+  min-height: calc(100dvh - 56px);
+  background: var(--background);
+  color: var(--foreground);
+  font: 400 14px/1.43 Inter, Arial, sans-serif;
+}
+.lab-wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+.muani-lab [id] { scroll-margin-top: 72px; }
+.muani-lab :is(a, button, summary, select, [tabindex]):focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.muani-lab svg { flex: none; }
+.lab-mobile-banner, .lab-filter-open { display: none; }
+.lab-button, .lab-icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; }
+.lab-button { min-height: 40px; padding-inline: 16px; background: var(--color-005); white-space: nowrap; }
+.lab-button:not(:disabled):hover, .lab-icon-button:hover { background: var(--header-hover); }
+.lab-button-invert { background: var(--foreground); color: var(--background); }
+.lab-button-invert:not(:disabled):hover { background: var(--color-002); }
+.lab-icon-button { width: 40px; height: 40px; }
+.lab-button:disabled { opacity: .55; }
+.lab-hero-inner { position: relative; display: flex; align-items: flex-start; height: 400px; padding-top: 95px; }
+.lab-hero-copy { position: relative; z-index: 1; max-width: calc(100% - 324px); }
+.lab-hero h1 { font-size: 48px; font-weight: 700; line-height: 58px; }
+.lab-hero p { margin-top: 14px; font-size: 18px; line-height: 26px; }
+.lab-hero-actions { display: flex; gap: 12px; margin-top: 80px; }
+.lab-history { min-width: 233px; }
+.lab-help { width: 42px; padding: 0; }
+.lab-hero-art { position: absolute; inset: 50px 16px auto auto; width: 300px; height: 300px; object-fit: contain; }
+.lab-projects { padding-top: 48px; }
+.lab-tabs-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lab-tabs { display: flex; align-items: center; gap: 40px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.lab-tabs::-webkit-scrollbar { display: none; }
+.lab-tabs button { flex: none; color: var(--muted-foreground); font-size: 24px; font-weight: 600; line-height: 32px; white-space: nowrap; }
+.lab-tabs button:is([aria-selected="true"], :hover) { color: var(--foreground); }
+.muani-lab .lab-tabs button:focus-visible { outline-offset: -2px; border-radius: 4px; }
+.lab-notice { flex: none; color: var(--muted-foreground); font-size: 14px; }
+.lab-desktop-filters { display: flex; gap: 24px; margin-top: 32px; }
+.lab-desktop-filters label { width: 180px; }
+.lab-desktop-filters label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.muani-lab .funding-picker { --picker-height: 40px; --picker-font: 14px; --picker-radius: 8px; --picker-indent: 10px; }
+.lab-empty { display: flex; flex-direction: column; align-items: center; gap: 23px; min-height: 186px; padding: 43px 0 16px; text-align: center; color: var(--muted-foreground); font-size: 12px; line-height: 18px; }
+.lab-empty svg { width: 80px; height: 80px; }
+.lab-more { display: flex; width: fit-content; min-width: 108px; margin: 24px auto 0; border: 1px solid var(--border); background: transparent; }
+.lab-more svg { rotate: 90deg; }
+.lab-list-message { margin-top: 16px; color: var(--muted-foreground); text-align: center; }
+.lab-project-list { display: grid; gap: 32px; margin-top: 27px; }
+.lab-card { display: grid; grid-template-columns: 278px minmax(0, 1fr); gap: 32px; min-height: 370px; padding: 32px; border: 1px solid var(--lab-line); border-radius: 12px; }
+.lab-overview { position: relative; display: flex; flex-direction: column; min-width: 0; padding-inline-end: 33px; }
+.lab-overview::after { position: absolute; inset: 4px 0 4px auto; width: 1px; background: var(--lab-line); content: ""; }
+.lab-card-title { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 17px 12px; }
+.lab-card-title .asset-coin { width: 40px; height: 40px; font-size: 18px; }
+.lab-card-title h3 { min-width: 0; font-size: 24px; font-weight: 600; line-height: 38px; }
+.lab-card-title button { display: block; max-width: 100%; overflow-wrap: anywhere; text-align: start; }
+.lab-card-title button:hover, .lab-faq summary:hover, .lab-footer a:hover, .lab-guide-grid a:hover { color: var(--primary); }
+.lab-pill { display: inline-block; width: fit-content; padding-inline: 8px; border: 1px solid var(--lab-line); border-radius: 5px; font-size: 12px; line-height: 18px; }
+.lab-card-title .lab-pill { grid-column: 1 / -1; }
+.lab-project-kind { display: inline-flex; align-items: center; gap: 5px; width: fit-content; min-height: 24px; max-width: 100%; margin-top: 17px; padding-inline: 6px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted-foreground); font-size: 12px; }
+.lab-project-stats { display: flex; flex-direction: column; flex: 1; gap: 16px; margin-top: 17px; }
+.lab-project-stats dt, .lab-pool-stats dt { color: var(--muted-foreground); line-height: 20px; }
+.lab-project-stats dd { font-size: 16px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }
+.lab-project-stats > div:last-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; margin-top: auto; }
+.lab-project-stats > div:last-child dd { font-size: 14px; }
+.lab-card-pool { display: flex; flex-direction: column; width: min(100%, 253px); min-width: 0; }
+.lab-pool-head { text-align: center; }
+.lab-pool-head > .asset-coin { display: none; }
+.lab-pool-head h4 { font-size: 16px; font-weight: 700; line-height: 22px; }
+.lab-pool-head p { margin-top: 2px; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.lab-medal { display: flex; align-items: center; justify-content: center; align-self: center; width: 60px; height: 60px; margin-block: 16px; border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--lab-line)); border-radius: 50%; }
+.lab-medal .asset-coin { width: 24px; height: 24px; }
+.lab-medal .asset-coin + .asset-coin { margin-inline-start: -7px; }
+.lab-pool-stats { display: grid; gap: 7.5px; margin-top: auto; font-size: 12px; line-height: 20px; }
+.lab-pool-stats > div { display: flex; justify-content: space-between; gap: 8px; }
+.lab-pool-stats dd { text-align: end; font-weight: 600; overflow-wrap: anywhere; }
+.lab-guides h2, .lab-faq h2 { font-size: 24px; font-weight: 700; line-height: 32px; }
+.lab-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 24px; }
+.lab-guide-grid article { position: relative; display: flex; flex-direction: column; min-height: 114px; padding: 20px 120px 16px 24px; border-radius: 12px; background: var(--color-005); }
+.lab-guide-grid h3 { font-size: 16px; font-weight: 700; line-height: 22px; }
+.lab-guide-grid p { margin-top: 6px; color: var(--muted-foreground); }
+.lab-guide-grid a { display: inline-flex; align-items: center; gap: 4px; align-self: start; min-height: 28px; margin-top: auto; padding-top: 7px; font-size: 12px; font-weight: 600; }
+.lab-guide-art { position: absolute; inset: 50% 20px auto auto; display: grid; place-items: center; width: 84px; height: 84px; translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle, var(--color-006), transparent 70%); color: var(--primary); pointer-events: none; }
+.lab-content { padding-bottom: 80px; }
+.lab-faq { margin-top: 92px; }
+.muani-lab[data-tab="ended"] .lab-faq { margin-top: 48px; }
+.lab-faq h2 { margin-bottom: 20px; }
+.lab-faq details { border-bottom: 1px solid var(--lab-line); }
+.muani-lab summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; cursor: pointer; }
+.muani-lab summary::-webkit-details-marker { display: none; }
+.muani-lab summary > svg { rotate: 90deg; }
+.muani-lab details[open] > summary > svg { rotate: -90deg; }
+.lab-faq summary { min-height: 76px; padding-block: 18px; font-size: 20px; font-weight: 600; line-height: 28px; }
+.lab-faq details p { max-width: 900px; padding-bottom: 20px; color: var(--muted-foreground); font-size: 16px; line-height: 24px; }
+.muani-lab .lab-dialog { width: min(432px, calc(100% - 32px)); padding: 22px; border-radius: 12px; }
+.lab-detail h2 { overflow-wrap: anywhere; }
+.lab-detail > .lab-pill { margin-top: 8px; }
+.lab-detail p { margin-bottom: 18px; color: var(--muted-foreground); }
+.lab-sheet-grip { width: 40px; height: 4px; margin-inline: auto; border-radius: 3px; background: var(--border); }
+.lab-sheet-head { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.lab-sheet-fields { display: grid; gap: 10px; margin-top: 16px; }
+.lab-sheet-fields label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+.lab-sheet-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; padding-top: 24px; }
+
+@media (width <= 1100px) {
+  .lab-hero-inner { height: 360px; padding-top: 84px; }
+  .lab-hero-copy { max-width: calc(100% - 280px); }
+  .lab-hero h1 { font-size: 40px; line-height: 48px; }
+  .lab-hero p { margin-top: 10px; font-size: 14px; line-height: 22px; }
+  .lab-hero-art { width: 260px; height: 260px; }
+  .lab-projects { padding-top: 24px; }
+  .lab-desktop-filters { margin-top: 20px; }
+  .lab-card { grid-template-columns: minmax(190px,1fr) minmax(0,2fr); gap: 22px; padding-inline: 24px; }
+  .lab-overview { padding-inline-end: 20px; }
+}
+@media (640px < width < 1024px) {
+  .lab-card { grid-template-columns: minmax(0,1fr); gap: 0; min-height: 0; padding: 32px; }
+  .lab-overview { min-height: 218px; padding: 0 0 5px; border-bottom: 1px solid var(--lab-line); }
+  .lab-overview::after { display: none; }
+  .lab-card-title { grid-template-columns: auto auto minmax(0,1fr); }
+  .lab-card-title .lab-pill { grid-column: auto; }
+  .lab-project-stats { gap: 8px; }
+  .lab-project-stats > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .lab-card-pool { width: 100%; min-height: 271px; padding-top: 16px; }
+  .muani-lab[data-tab="ended"] .lab-faq { margin-top: 28px; }
+}
+@media (width <= 900px) {
+  .lab-guide-grid { grid-template-columns: minmax(0,1fr); margin-top: 10px; }
+  .lab-guide-grid article { min-height: 110px; padding-block: 14px; padding-inline-start: 16px; }
+  .lab-guides h2 { font-size: 18px; line-height: 24px; }
+  .lab-faq { margin-top: 64px; }
+}
+@media (width <= 640px) {
+  .lab-wrap { width: calc(100% - 32px); }
+  .lab-mobile-banner { display: flex; align-items: center; gap: 10px; height: 63px; padding-inline: 16px; border-bottom: 1px solid var(--lab-line); }
+  .lab-mobile-banner > svg { box-sizing: content-box; padding: 6px; border-radius: 8px; color: var(--primary); background: var(--color-005); }
+  .lab-mobile-banner > span { flex: 1; line-height: 20px; }
+  .lab-mobile-banner small { display: block; color: var(--muted-foreground); font-size: 12px; }
+  .lab-mobile-banner .lab-button { min-width: 56px; min-height: 32px; padding-inline: 12px; }
+  .lab-hero-inner { height: 104px; padding-top: 38px; }
+  .lab-hero-copy { max-width: none; }
+  .lab-hero :is(h1, p) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lab-hero :is(.lab-hero-art, .lab-help) { display: none; }
+  .lab-hero-actions { margin-top: 0; }
+  .lab-history { min-height: 32px; background: var(--foreground); color: var(--background); }
+  .lab-history:not(:disabled):hover { background: var(--color-002); }
+  .lab-projects { padding-top: 10px; }
+  .lab-tabs-row { display: grid; grid-template-columns: minmax(0,1fr) 36px; gap: 0 6px; }
+  .lab-tabs { height: 42px; gap: 16px; }
+  .lab-tabs button { min-height: 36px; font-size: 17px; line-height: 24px; }
+  .lab-filter-open { position: relative; display: grid; place-items: center; min-height: 42px; border-radius: 6px; color: var(--muted-foreground); }
+  .lab-filter-open[data-filtered="true"]::after { position: absolute; inset: 8px 5px auto auto; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); content: ""; }
+  .lab-notice { grid-column: 1 / -1; display: flex; align-items: center; min-height: 32px; font-size: 12px; }
+  .lab-desktop-filters { display: none; }
+  .lab-empty { min-height: 171px; padding-top: 29px; }
+  .lab-project-list { gap: 16px; margin-top: 13px; }
+  .lab-card { display: block; min-height: 0; padding: 16px; }
+  .lab-overview { padding: 0 0 12px; }
+  .lab-overview::after, .lab-project-kind, .lab-project-stats > .lab-start { display: none; }
+  .lab-card-title { display: flex; gap: 8px; flex-wrap: wrap; }
+  .lab-card-title .asset-coin { width: 32px; height: 32px; font-size: 15px; }
+  .lab-card-title h3 { font-size: 17px; line-height: 24px; }
+  .lab-card-title button { min-height: 36px; }
+  .lab-card-title .lab-pill { padding-inline: 5px; font-size: 10px; line-height: 14px; }
+  .lab-project-stats { gap: 4px; margin-top: 10px; }
+  .lab-project-stats > div:not(.lab-start) { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; }
+  .lab-project-stats dd { text-align: end; font-size: 14px; line-height: 21px; }
+  .lab-card-pool { width: 100%; min-height: 111px; padding-top: 16px; border-top: 1px solid var(--lab-line); }
+  .lab-pool-head { display: flex; align-items: center; gap: 6px; text-align: start; }
+  .lab-pool-head > .asset-coin { display: inline-grid; width: 20px; height: 20px; font-size: 11px; }
+  .lab-pool-head h4 { font-size: 14px; line-height: 20px; }
+  .lab-pool-head p, .lab-medal { display: none; }
+  .lab-pool-stats { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 14px; line-height: 17px; }
+  .lab-pool-stats > div { display: block; }
+  .lab-pool-stats > div:last-child { text-align: end; }
+  .lab-pool-stats dd { margin-top: 3px; text-align: inherit; }
+  .lab-guides h2 { font-size: 17px; line-height: 24px; }
+  .lab-guide-grid { margin-top: 8px; }
+  .lab-guide-grid article { min-height: 150px; padding: 16px 92px 12px 16px; }
+  .lab-guide-art { inset-inline-end: 8px; width: 80px; }
+  .lab-faq { margin-top: 34px; }
+  .muani-lab[data-tab="ended"] .lab-faq { margin-top: 20px; }
+  .lab-faq h2 { margin-bottom: 8px; font-size: 20px; line-height: 28px; }
+  .lab-faq summary { min-height: 64px; font-size: 16px; line-height: 22px; }
+  .lab-faq details p { font-size: 14px; line-height: 21px; }
+  .lab-content { padding-bottom: 40px; }
+  .muani-lab .lab-dialog { inset: auto 0 0; width: 100%; max-width: none; margin: 0; border-radius: 16px 16px 0 0; padding: 20px 16px max(20px, env(safe-area-inset-bottom)); }
+  .muani-lab .lab-filter-sheet { padding-top: 6px; }
+}

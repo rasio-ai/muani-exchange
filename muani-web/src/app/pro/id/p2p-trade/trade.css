@@ -1,0 +1,170 @@
+.p2p-trade-page {
+  --p2p-control: color-mix(in srgb, var(--muted-foreground) 64%, var(--color-011));
+  --p2p-primary-ink: color-mix(in srgb, var(--primary) 70%, var(--foreground));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.p2p-trade-page > .p2p-trade-main { max-width: 1248px; margin-inline: auto; padding-inline: 24px; }
+.p2p-trade-page :is(a, button, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.p2p-trade-page :is(#p2p-penawaran, #p2p-daftar, .p2p-trade-guide > h2) { scroll-margin-top: 72px; }
+.p2p-trade-page .p2p-trade-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 230px; padding-block: 24px 28px; }
+.p2p-trade-page .p2p-trade-hero > div { flex: 1 1 0; min-width: 0; }
+.p2p-trade-page .p2p-trade-hero h1 { margin-bottom: 12px; font-size: clamp(32px, 3.7vw, 48px); line-height: 1.16; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+.p2p-trade-page .p2p-trade-hero p { max-width: 690px; color: var(--muted-foreground); font-size: 16px; line-height: 1.5; }
+.p2p-trade-page .p2p-trade-hero-promo { display: flex; flex: 0 0 400px; align-items: center; justify-content: space-between; min-height: 136px; max-width: 38%; gap: 4px; padding: 16px 8px 16px 20px; border: 1px solid var(--border); border-radius: 12px; background: color-mix(in srgb, var(--primary) 9%, var(--color-006)); }
+.p2p-trade-page .p2p-trade-hero-promo:hover { border-color: var(--primary); }
+.p2p-trade-page .p2p-trade-hero-promo :is(small, strong) { display: block; }
+.p2p-trade-page .p2p-trade-hero-promo small { color: var(--p2p-primary-ink); font-size: 12px; font-weight: 600; }
+.p2p-trade-page .p2p-trade-hero-promo strong { margin-block: 3px 6px; font-size: 20px; line-height: 1.25; font-weight: 700; }
+.p2p-trade-page .p2p-trade-hero-promo span { color: var(--muted-foreground); font-size: 13px; }
+.p2p-trade-page .p2p-trade-hero-art { display: block; flex: 0 0 47%; width: 47%; min-width: 0; height: auto; max-height: 102px; }
+
+.p2p-trade-page .p2p-trade-market { --p2p-action: var(--accent); min-width: 0; margin-top: 24px; font-size: 14px; line-height: 1.45; }
+.p2p-trade-page .p2p-trade-market[data-side='sell'] { --p2p-action: var(--color-004); }
+.p2p-trade-page :is(.p2p-trade-controls, .p2p-trade-fields, .p2p-trade-tools) { display: flex; align-items: center; gap: 8px; }
+.p2p-trade-page .p2p-trade-fields { flex: 1; justify-content: end; min-width: 0; }
+.p2p-trade-page .p2p-trade-side { display: flex; flex: none; align-items: center; gap: 2px; padding: 2px; border-radius: 8px; background: var(--color-005); }
+.p2p-trade-page .p2p-trade-side button { min-height: 36px; min-width: 68px; padding-inline: 14px; border-radius: 6px; color: var(--muted-foreground); font-weight: 600; text-align: center; }
+.p2p-trade-page .p2p-trade-side button[aria-pressed='true'] { background: var(--header-panel); color: var(--foreground); }
+.p2p-trade-page .p2p-trade-side button:hover:not([aria-pressed='true']) { color: var(--foreground); background: var(--header-hover); }
+.p2p-trade-page :is(.p2p-trade-amount, .p2p-trade-tool) { position: relative; min-width: 0; min-height: 40px; border: 1px solid var(--p2p-control); border-radius: 8px; }
+.p2p-trade-page .p2p-trade-coins { flex: 0 1 172px; }
+.p2p-trade-page .p2p-trade-amount { display: flex; flex: 0 1 204px; align-items: stretch; gap: 8px; padding-inline: 12px; }
+.p2p-trade-page .p2p-trade-amount:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+.p2p-trade-page .p2p-trade-amount:has([aria-invalid='true']) { border-color: var(--color-004); }
+.p2p-trade-page .p2p-trade-amount input:focus-visible { outline: none; }
+.p2p-trade-page .p2p-trade-amount input { width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+.p2p-trade-page .p2p-trade-amount input::placeholder { color: var(--muted-foreground); }
+.p2p-trade-page .p2p-trade-amount > span { display: flex; flex: none; align-items: center; gap: 6px; padding-inline-start: 8px; border-inline-start: 1px solid var(--border); font-weight: 600; }
+.p2p-trade-page .p2p-idr-flag { position: relative; width: 17px; height: 12px; overflow: hidden; border: 1px solid var(--border); border-radius: 2px; background: #fff; }
+.p2p-trade-page .p2p-idr-flag::before { content: ''; position: absolute; inset: 0 0 50%; background: #e52330; }
+.p2p-trade-page .p2p-trade-payment { flex: 0 1 218px; }
+.p2p-trade-page .p2p-trade-tool { display: grid; flex: 0 0 40px; width: 40px; place-items: center; color: var(--muted-foreground); }
+.p2p-trade-page .p2p-trade-tool:not(:disabled):hover { color: var(--foreground); background: var(--header-hover); }
+.p2p-trade-page .p2p-trade-tool[data-filtered] { color: var(--p2p-primary-ink); }
+.p2p-trade-page .p2p-trade-tool[data-filtered]::after { content: ''; position: absolute; top: 6px; inset-inline-end: 6px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.p2p-trade-page .p2p-trade-meta { display: flex; flex-wrap: wrap; column-gap: 16px; row-gap: 2px; justify-content: space-between; margin-block: 8px; color: var(--muted-foreground); font-size: 12px; }
+.p2p-trade-page :is(.p2p-trade-count, .p2p-trade-withheld, .p2p-trade-amount-error) { color: var(--muted-foreground); font-size: 12px; }
+.p2p-trade-page .p2p-trade-amount-error { color: color-mix(in srgb, var(--color-004) 75%, var(--foreground)); }
+.p2p-trade-page :is(.p2p-trade-count, .p2p-trade-withheld, .p2p-trade-amount-error):not(:empty) { margin-block: 6px; }
+
+.p2p-trade-page .p2p-trade-feature { margin-block: 12px 24px; }
+.p2p-trade-page .p2p-feature-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }
+.p2p-trade-page .p2p-feature-head h2 { font-size: clamp(18px, 2vw, 24px); font-weight: 700; line-height: 1.25; }
+.p2p-trade-page .p2p-feature-head p { margin-top: 4px; color: var(--muted-foreground); }
+.p2p-trade-page .p2p-feature-head a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 13px; }
+.p2p-trade-page :is(.p2p-feature-head, .p2p-trade-crumb) a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.p2p-trade-page .p2p-feature-lane { display: grid; grid-auto-flow: column; grid-auto-columns: min(320px, calc(100% - 18px)); justify-content: start; gap: 12px; padding-bottom: 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.p2p-trade-page .p2p-feature-lane:focus-visible { outline-offset: -2px; }
+.p2p-trade-page .p2p-feature-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: space-between; gap: 8px 12px; min-height: 160px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--color-006); scroll-snap-align: start; }
+.p2p-trade-page .p2p-feature-card :is(.p2p-trade-merchant, .p2p-trade-price) { grid-column: 1 / -1; }
+.p2p-trade-page .p2p-feature-limit { align-self: end; font-size: 12px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.p2p-trade-page .p2p-feature-limit span { display: block; color: var(--muted-foreground); }
+.p2p-trade-page .p2p-feature-card .p2p-trade-action { align-self: end; min-width: 74px; }
+.p2p-trade-page :is(.p2p-trade-columns, .p2p-trade-row) { display: grid; align-items: center; grid-template-columns: minmax(124px, 2fr) minmax(116px, 1fr) minmax(170px, 1.45fr) minmax(125px, 1fr) minmax(98px, .7fr); gap: 16px; }
+.p2p-trade-page .p2p-trade-columns { min-height: 40px; color: var(--muted-foreground); font-size: 12px; }
+.p2p-trade-page .p2p-trade-columns > :is(:nth-child(2), :nth-child(3), :last-child) { text-align: end; }
+.p2p-trade-page .p2p-trade-row { min-height: 110px; padding-block: 18px; border-top: 1px solid var(--border); }
+.p2p-trade-page .p2p-trade-row:last-child { border-bottom: 1px solid var(--border); }
+.p2p-trade-page .p2p-trade-merchant { display: flex; align-items: center; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+.p2p-trade-page .p2p-trade-avatar { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--muted-foreground); background: var(--color-005); }
+.p2p-trade-page .p2p-trade-merchant strong { font-weight: 600; }
+.p2p-trade-page .p2p-trade-merchant small { display: block; margin-top: 2px; color: var(--muted-foreground); font-size: 12px; font-variant-numeric: tabular-nums; }
+.p2p-trade-page .p2p-trade-price { font-variant-numeric: tabular-nums; line-height: 1.15; overflow-wrap: anywhere; }
+.p2p-trade-page .p2p-trade-row .p2p-trade-price { text-align: end; }
+.p2p-trade-page .p2p-trade-price strong { font-size: clamp(18px, 1.7vw, 24px); font-weight: 700; }
+.p2p-trade-page .p2p-trade-price span { color: var(--muted-foreground); font-size: 12px; }
+.p2p-trade-page .p2p-trade-limits { display: grid; gap: 4px; font-size: 12px; }
+.p2p-trade-page .p2p-trade-limits > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
+.p2p-trade-page .p2p-trade-limits dt { color: var(--muted-foreground); }
+.p2p-trade-page .p2p-trade-limits dd { text-align: end; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.p2p-trade-page .p2p-trade-methods { display: grid; gap: 4px; font-size: 12px; }
+.p2p-trade-page .p2p-trade-methods li { padding-inline-start: 8px; border-inline-start: 2px solid var(--primary); }
+.p2p-trade-page .p2p-trade-methods [data-method='GOPAY'] { border-color: var(--color-013); }
+.p2p-trade-page .p2p-trade-action { justify-self: end; min-height: 36px; min-width: 94px; padding-inline: 12px; border-radius: 8px; color: var(--background); background: var(--p2p-action); font-weight: 600; text-align: center; }
+.p2p-trade-page .p2p-trade-action:hover { background: color-mix(in srgb, var(--p2p-action) 90%, var(--foreground)); }
+.p2p-trade-page .p2p-trade-empty { display: grid; place-items: center; align-content: center; min-height: 146px; gap: 8px; padding: 16px; color: var(--muted-foreground); text-align: center; border-block: 1px solid var(--border); }
+.p2p-trade-page .p2p-trade-empty p { max-width: 48ch; }
+.p2p-trade-page .p2p-trade-link { color: var(--p2p-primary-ink); min-height: 44px; padding-inline: 6px; font-weight: 600; }
+.p2p-trade-page .p2p-trade-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.p2p-trade-page .p2p-trade-pager { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; color: var(--muted-foreground); font-size: 12px; }
+.p2p-trade-page .p2p-trade-pager button { min-height: 44px; padding-inline: 8px; border: 1px solid var(--border); border-radius: 8px; color: var(--foreground); }
+.p2p-trade-page .p2p-trade-pager button:not(:disabled):hover { background: var(--header-hover); }
+.p2p-trade-page :is(.p2p-trade-pager button, .p2p-trade-tool):disabled { color: var(--muted); cursor: default; }
+
+html:has(.p2p-trade-page .p2p-trade-dialog[open]) { overflow: hidden; }
+.p2p-trade-page .p2p-trade-dialog { overscroll-behavior: contain; }
+.p2p-trade-page .p2p-dialog-merchant { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; margin-top: 16px; border-radius: 8px; background: var(--color-006); }
+.p2p-trade-page .p2p-trade-dialog dd { font-variant-numeric: tabular-nums; }
+.p2p-trade-page .p2p-trade-dialog > p:not(.sr-only) { margin-block: 12px; color: var(--muted-foreground); }
+.p2p-trade-page .p2p-dialog-state { margin-bottom: 16px; color: var(--muted-foreground); }
+.p2p-trade-page .p2p-dialog-note { font-size: 13px; }
+.p2p-trade-page .p2p-filter-options { min-inline-size: 0; display: grid; gap: 8px; margin-top: 16px; }
+.p2p-trade-page .p2p-filter-options legend { margin-bottom: 8px; font-weight: 600; }
+.p2p-trade-page :is(.p2p-filter-options label, .p2p-filter-sort) { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--p2p-control); border-radius: 8px; cursor: pointer; }
+.p2p-trade-page :is(.p2p-filter-options label, .p2p-filter-sort):has(input:checked) { border-color: var(--primary); background: var(--header-selected); }
+.p2p-trade-page :is(.p2p-filter-options, .p2p-filter-sort) input { accent-color: var(--primary); }
+.p2p-trade-page .p2p-filter-sort { margin-block: 16px 24px; }
+.p2p-trade-page :is(.p2p-filter-options, .p2p-filter-sort) input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.p2p-trade-page :is(.p2p-trade-guide, .p2p-trade-faq, .p2p-trade-method-info) { margin-top: clamp(64px, 8vw, 100px); }
+.p2p-trade-page .p2p-trade-main > :is(.p2p-trade-guide, .p2p-trade-faq, .p2p-trade-method-info) h2 { font-size: clamp(22px, 2.3vw, 28px); line-height: 1.25; font-weight: 700; }
+.p2p-trade-page .p2p-trade-guide ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2.5vw, 32px); margin-top: 24px; }
+.p2p-trade-page .p2p-trade-guide li { min-height: 184px; padding: 24px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--color-006); text-align: center; }
+.p2p-trade-page .p2p-step-icon { position: relative; display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 12px; background: var(--color-005); color: var(--p2p-primary-ink); }
+.p2p-trade-page .p2p-step-icon span { position: absolute; display: grid; place-items: center; inset: auto -7px -4px auto; width: 20px; height: 20px; border-radius: 50%; background: var(--header-selected); color: var(--foreground); font-size: 12px; font-weight: 700; }
+.p2p-trade-page .p2p-trade-guide h3 { margin-bottom: 6px; font-size: 18px; font-weight: 600; }
+.p2p-trade-page .p2p-trade-guide p { max-width: 32ch; margin-inline: auto; }
+.p2p-trade-page :is(.p2p-trade-guide p, .p2p-trade-faq details p, .p2p-trade-method-info li span) { color: var(--muted-foreground); font-size: 14px; line-height: 1.5; }
+.p2p-trade-page .p2p-trade-faq h2 { margin-bottom: 16px; }
+.p2p-trade-page .p2p-trade-faq details { border-bottom: 1px solid var(--border); }
+.p2p-trade-page .p2p-trade-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; padding-block: 12px; list-style: none; font-size: 16px; font-weight: 600; cursor: pointer; }
+.p2p-trade-page .p2p-trade-faq summary::-webkit-details-marker { display: none; }
+.p2p-trade-page .p2p-trade-faq summary > span[aria-hidden='true'] { display: none; }
+.p2p-trade-page .p2p-trade-faq summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-inline-end: 6px; transform: rotate(45deg); border-right: 1px solid; border-bottom: 1px solid; }
+.p2p-trade-page .p2p-trade-faq details[open] summary::after { transform: rotate(225deg); }
+.p2p-trade-page .p2p-trade-faq summary:hover { color: var(--p2p-primary-ink); }
+.p2p-trade-page .p2p-trade-faq details p { max-width: 68ch; padding-bottom: 16px; }
+.p2p-trade-page .p2p-trade-method-info ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.p2p-trade-page .p2p-trade-method-info li { padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.p2p-trade-page .p2p-trade-method-info li b { font-weight: 600; }
+.p2p-trade-page .p2p-trade-method-info li span { display: block; margin-top: 6px; }
+.p2p-trade-page .p2p-trade-crumb { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-block: 28px 36px; color: var(--muted-foreground); font-size: 13px; }
+.p2p-trade-page .p2p-trade-crumb a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 880px) {
+  .p2p-trade-page > .p2p-trade-main { padding-inline: 16px; }
+  .p2p-trade-page .p2p-hero-break { display: none; }
+  .p2p-trade-page .p2p-trade-columns { display: none; }
+  .p2p-trade-page .p2p-trade-offers { display: grid; gap: 10px; }
+  .p2p-trade-page .p2p-trade-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'merchant merchant' 'price price' 'limits limits' 'method action'; gap: 9px 12px; padding: 16px 12px; border: 1px solid var(--border); border-radius: 12px; }
+  .p2p-trade-page .p2p-trade-row .p2p-trade-merchant { grid-area: merchant; }
+  .p2p-trade-page .p2p-trade-row .p2p-trade-price { grid-area: price; text-align: start; }
+  .p2p-trade-page .p2p-trade-row .p2p-trade-limits { grid-area: limits; }
+  .p2p-trade-page .p2p-trade-row .p2p-trade-methods { grid-area: method; }
+  .p2p-trade-page .p2p-trade-row .p2p-trade-action { grid-area: action; }
+}
+
+@media (max-width: 720px) {
+  .p2p-trade-page .p2p-trade-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-height: 0; padding-block: 22px 12px; }
+  .p2p-trade-page .p2p-trade-hero h1 { font-size: clamp(23px, 6vw, 32px); }
+  .p2p-trade-page .p2p-trade-hero p { font-size: 14px; }
+  .p2p-trade-page .p2p-trade-hero-promo { min-height: 100px; max-width: none; padding-block: 10px; }
+  .p2p-trade-page .p2p-trade-hero-promo strong { font-size: 18px; }
+  .p2p-trade-page .p2p-trade-hero-art { max-height: 80px; }
+  .p2p-trade-page .p2p-trade-controls { flex-wrap: wrap; justify-content: space-between; }
+  .p2p-trade-page .p2p-trade-fields { display: grid; flex: 1 1 100%; grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); }
+  .p2p-trade-page .p2p-trade-tools { margin-inline-start: auto; }
+  .p2p-trade-page .p2p-trade-tool { flex-basis: 44px; width: 44px; min-height: 44px; }
+  .p2p-trade-page .p2p-trade-amount { min-height: 44px; padding-inline: 8px; }
+  .p2p-trade-page .p2p-trade-amount > span { gap: 4px; padding-inline-start: 5px; }
+  .p2p-trade-page .p2p-trade-side button { min-height: 44px; }
+  .p2p-trade-page .p2p-trade-amount input { font-size: 16px; }
+  .p2p-trade-page .p2p-trade-payment { display: none; }
+  .p2p-trade-page .p2p-trade-action { min-height: 44px; }
+  .p2p-trade-page :is(.p2p-trade-guide ol, .p2p-trade-method-info ul) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .p2p-trade-page .p2p-trade-guide li { min-height: 0; padding: 18px 12px; }
+  .p2p-trade-page .p2p-trade-faq summary { min-height: 54px; }
+}
+

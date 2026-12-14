@@ -1,0 +1,87 @@
+package com.rasio.shared.service;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+
+import com.rasio.shared.constant.BooleanEnum;
+import com.rasio.shared.constant.CommonStatus;
+import com.rasio.shared.dao.CoinDao;
+import com.rasio.shared.dao.MemberAddressDao;
+import com.rasio.shared.entity.Coin;
+import com.rasio.shared.entity.MemberAddress;
+import com.rasio.shared.pagination.Criteria;
+import com.rasio.shared.pagination.Restrictions;
+import com.rasio.shared.service.Base.BaseService;
+import com.rasio.shared.util.MessageResult;
+
+/**
+ * @author tg@usdtvps666  E-mail:ovouvogh@gmail.com
+ * @date 26 Januari 2020
+ */
+@Service
+public class MemberAddressService extends BaseService {
+    @Autowired
+    private com.rasio.shared.config.StringQuery stringQuery;
+    @Autowired
+    private MemberAddressDao memberAddressDao;
+    @Autowired
+    private CoinDao coinDao;
+
+    public MessageResult addMemberAddress(Long memberId, String address, String unit, String remark) {
+        Coin coin = coinDao.findByUnit(unit);
+        if (coin == null || coin.getCanWithdraw().equals(BooleanEnum.IS_FALSE)) {
+            return MessageResult.error(600, "The currency does not support withdrawals");
+        }
+        MemberAddress memberAddress = new MemberAddress();
+        memberAddress.setAddress(address);
+        memberAddress.setCoin(coin);
+        memberAddress.setMemberId(memberId);
+        memberAddress.setRemark(remark);
+        MemberAddress memberAddress1=memberAddressDao.saveAndFlush(memberAddress);
+        if (memberAddress1!=null){
+            return MessageResult.success();
+        }else {
+            return MessageResult.error( "failed");
+        }
+    }
+
+    public MessageResult deleteMemberAddress(Long memberId,Long addressId){
+        int is=memberAddressDao.deleteMemberAddress(new Date(), addressId, memberId);
+        if (is>0){
+            return MessageResult.success();
+        }else {
+            return MessageResult.error("failed");
+        }
+    }
+
+    public Page<MemberAddress> pageQuery(int pageNo, Integer pageSize, long id,String unit) {
+        Sort orders = Criteria.sortStatic("id.desc");
+        PageRequest pageRequest = new PageRequest(pageNo, pageSize, orders);
+        Criteria<MemberAddress> specification = new Criteria<>();
+        specification.add(Restrictions.eq("memberId",id,false));
+        specification.add(Restrictions.eq("status", CommonStatus.NORMAL, false));
+        specification.add(Restrictions.eq("coin.unit",unit,false));
+        return memberAddressDao.findAll(specification, pageRequest);
+    }
+
+    public List<Map<String,String>> queryAddress(long userId,String coinId)  {
+        try {
+            return stringQuery.query("SELECT remark,address FROM member_address WHERE member_id=? AND coin_id=? AND status=?", userId, coinId, CommonStatus.NORMAL.ordinal());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return new ArrayList<>();
+    }
+
+    public List<MemberAddress> findByMemberIdAndAddress(long userId,String address){
+        return memberAddressDao.findAllByMemberIdAndAddressAndStatus(userId,address,CommonStatus.NORMAL);
+    }
+}

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ehcache name="es">
+
+    <diskStore path="java.io.tmpdir"/>
+	<defaultCache eternal="false" 
+		   maxElementsInMemory="1000"
+       	   overflowToDisk="false" 
+       	   diskPersistent="false" 
+       	   timeToIdleSeconds="0"
+           timeToLiveSeconds="600" 
+           memoryStoreEvictionPolicy="LRU" />
+ 
+    <cache name="shiro-activeSessionCache"
+           maxEntriesLocalHeap="2000"
+           eternal="false"
+           timeToIdleSeconds="3600"
+           timeToLiveSeconds="0"
+           overflowToDisk="false"
+           statistics="true">
+    </cache>
+	<!--         
+   	 Konfigurasi cache khusus        
+    name: Pengidentifikasi unik cache        
+    maxElementsInMemory: Jumlah maksimum objek yang boleh dibuat dalam cache        
+    maxElementsOnDisk: Jumlah maksimum objek cache pada disk. Nilai 0 berarti tanpa batas        
+    eternal: Menentukan apakah elemen berlaku selamanya. Jika diaktifkan, timeout diabaikan dan objek tidak pernah kedaluwarsa       
+    timeToIdleSeconds: Batas waktu data cache boleh tidak diakses sebelum elemennya kedaluwarsa,                    
+            yaitu interval maksimum antara dua akses. Ketentuan ini hanya berlaku untuk elemen yang tidak disimpan secara permanen.                    
+            Jika nilainya 0, elemen boleh tidak diakses selama apa pun.        
+    timeToLiveSeconds: Masa berlaku data cache, yaitu interval maksimum sejak elemen dibuat hingga kedaluwarsa. Ketentuan ini hanya berlaku untuk elemen yang tidak disimpan secara permanen. Nilai 0 berarti masa berlaku tidak terbatas.        
+    overflowToDisk: Menentukan apakah cache disk digunakan ketika memori tidak mencukupi.        
+    diskPersistent: Menentukan apakah data cache dipertahankan saat mesin virtual dimulai ulang.	
+    diskExpiryThreadIntervalSeconds: Interval eksekusi thread yang menangani kedaluwarsa pada disk; default 120 detik.	
+    diskSpoolBufferSizeMB: Ukuran penyangga DiskStore (cache disk). Default 30 MB. Setiap cache harus memiliki penyangga sendiri.        
+    memoryStoreEvictionPolicy: Algoritme penggusuran elemen saat cache penuh. Default LRU (yang paling lama tidak diakses). Opsi lain: FIFO (masuk pertama, keluar pertama) atau LFU (yang paling jarang diakses).        
+      -->
+    <cache name="mybatisCache"         
+        maxElementsInMemory="10000"         
+        eternal="false"        
+        overflowToDisk="false"         
+        timeToIdleSeconds="900"         
+        timeToLiveSeconds="1800"        
+        memoryStoreEvictionPolicy="LFU" />  
+</ehcache>

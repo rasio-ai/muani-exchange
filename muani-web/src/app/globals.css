@@ -1,0 +1,553 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./";
+@source not "../../bitget";
+@source not "../../.ion";
+
+/* Tailwind theme: color tokens (so bg-primary/text-foreground resolve to our vars) +
+   breakpoints. @theme inline keeps the var() reference (theme-swappable at runtime). */
+@theme inline {
+  --breakpoint-vp375: 375px;
+  --breakpoint-vp768: 768px;
+  --breakpoint-vp1280: 1280px;
+  --breakpoint-vp1920: 1920px;
+  --breakpoint-md: 572px;
+  --breakpoint-lg: 1025px;
+  --breakpoint-2xl: 1601px;
+  --color-color-002: var(--color-002);
+  --color-primary: var(--primary);
+  --color-color-005: var(--color-005);
+  --color-border: var(--border);
+  --color-color-006: var(--color-006);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-color-004: var(--color-004);
+  --color-accent: var(--accent);
+  --color-color-013: var(--color-013);
+  --color-foreground: var(--foreground);
+  --color-color-001: var(--color-001);
+  --color-background: var(--background);
+  --color-color-012: var(--color-012);
+  --color-color-014: var(--color-014);
+  --color-clr-0: var(--clr-0);
+  --color-color-003: var(--color-003);
+  --color-clr-1: var(--clr-1);
+  --color-color-010: var(--color-010);
+  --color-color-011: var(--color-011);
+  --color-clr-2: var(--clr-2);
+  --color-clr-3: var(--clr-3);
+  --color-clr-4: var(--clr-4);
+  --color-clr-5: var(--clr-5);
+  --color-clr-6: var(--clr-6);
+  --color-clr-7: var(--clr-7);
+  --color-color-007: var(--color-007);
+  --color-color-008: var(--color-008);
+  --color-clr-8: var(--clr-8);
+  --color-color-009: var(--color-009);
+  --color-muted: var(--muted);
+  --color-clr-9: var(--clr-9);
+  --color-clr-10: var(--clr-10);
+}
+
+/* Design tokens (values). */
+:root {
+  --background: rgb(2, 2, 3);
+  --foreground: rgb(255, 255, 255);
+  --primary: rgb(15, 123, 255);
+  --accent: rgb(37, 167, 100);
+  --border: rgba(255, 255, 255, 0.2);
+  --muted-foreground: rgb(176, 176, 176);
+  --muted: rgb(134, 137, 147);
+  --color-001: rgb(209, 212, 220);
+  --color-002: rgb(212, 212, 212);
+  --color-003: rgba(2, 2, 3, 0.5);
+  --color-004: rgb(229, 62, 62);
+  --color-005: rgb(34, 37, 42);
+  --color-006: rgb(16, 18, 20);
+  --color-007: rgb(64, 26, 23);
+  --color-008: rgb(21, 41, 28);
+  --color-009: rgb(3, 35, 84);
+  --color-010: rgb(8, 153, 129);
+  --color-011: rgb(54, 58, 69);
+  --color-012: rgb(67, 70, 81);
+  --color-013: rgb(255, 161, 10);
+  --color-014: rgb(41, 98, 255);
+  --header-hover: rgba(255, 255, 255, 0.08);
+  --header-panel: #101214;
+  --header-selected: rgba(15, 123, 255, 0.18);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #020203;
+  --primary: #0a68f5;
+  --accent: #087a44;
+  --border: rgb(0 0 0 / 15%);
+  --muted-foreground: #475569;
+  --muted: #5c6879;
+  --color-001: #334155;
+  --color-002: #344154;
+  --color-003: rgb(255 255 255 / 80%);
+  --color-004: #bf2929;
+  --color-005: #edf1f6;
+  --color-006: #f6f8fb;
+  --color-007: #fbe5e4;
+  --color-008: #def3e7;
+  --color-009: #e5efff;
+  --color-010: #087665;
+  --color-011: #cbd5e1;
+  --color-012: #dce3ed;
+  --color-013: #935300;
+  --clr-0: #f5f7fa;
+  --clr-2: rgb(255 255 255 / 80%);
+  --clr-6: #e3e9f0;
+  --clr-7: #087665;
+  --clr-9: #5c6879;
+  --header-hover: rgb(0 0 0 / 6%);
+  --header-panel: #fff;
+  --header-selected: #e5efff;
+}
+
+:root {
+  /* fonts */
+  --font-body: Inter, "Inter Fallback";
+  /* fontSizes */
+  --font-size-001: 10px;
+  --font-size-002: 12px;
+  --font-size-003: 14px;
+  --font-size-004: 16px;
+  /* fontWeights */
+  --font-weight-001: 400;
+  --font-weight-002: 500;
+  --font-weight-003: 600;
+  /* lineHeights */
+  --line-height-001: 16px;
+  --line-height-002: 20px;
+  --line-height-003: 24px;
+  --line-height-004: 14px;
+  /* spacing */
+  --space-001: 1px;
+  --space-002: 4px;
+  --space-003: 6px;
+  --space-004: 8px;
+  --space-005: 12px;
+  --space-006: 16px;
+  /* radii */
+  --radius-001: 3.35544e+07px;
+  --radius-002: 4px;
+  --radius-003: 8px;
+  /* zIndices */
+  --z-001: 0;
+  --z-002: 1;
+  --z-003: 10;
+  --z-004: 20;
+  /* breakpoints */
+  --bp-375: 375px;
+  --bp-768: 768px;
+  --bp-1280: 1280px;
+  --bp-1920: 1920px;
+}
+
+:root {
+  --clr-0: rgb(19, 23, 34);
+  --clr-1: rgba(0, 0, 0, 0);
+  --clr-2: rgba(2, 2, 3, 0.8);
+  --clr-3: rgb(255, 0, 255);
+  --clr-4: rgb(255, 22, 22);
+  --clr-5: rgb(93, 201, 202);
+  --clr-6: rgb(42, 46, 57);
+  --clr-7: rgb(34, 171, 148);
+  --clr-8: rgba(0, 0, 0, 0.1);
+  --clr-9: rgb(120, 123, 134);
+  --clr-10: rgba(0, 0, 0, 0.05);
+}
+
+@layer base {
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid currentColor; }
+html { -webkit-text-size-adjust: 100%; line-height: normal; }
+body { margin: 0; }
+ul, ol, menu { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea, optgroup { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; margin: 0; text-align: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+table { border-collapse: separate; border-spacing: 0; }
+img, picture, video, canvas, svg { display: inline-block; }
+/* Lottie runtime fit: the player re-mounts its svg/canvas into an absolute overlay that fills
+   the host's captured (per-viewport, definite) box. Force that runtime media to fit the box so
+   an aspect-mismatched viewBox (e.g. a portrait animation in a shorter, letterboxed source box)
+   can't inflate past the pinned height. Scoped to the runtime-marked host only. */
+[data-rasio-lottie] > div > svg, [data-rasio-lottie] > div > canvas { width: 100%; height: 100%; display: block; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+/* Neutralize UA text defaults to inherit so the generator's default-skipping is
+   correct: a property equal to its inherited value is simply not emitted. */
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+b, strong, th { font-weight: inherit; }
+em, i, cite, var, dfn, address, q { font-style: inherit; }
+small, big, sub, sup { font-size: inherit; }
+sub, sup { vertical-align: inherit; }
+code, kbd, samp, pre, tt, var { font-family: inherit; font-size: inherit; }
+mark { background-color: transparent; color: inherit; }
+abbr[title] { text-decoration: none; }
+fieldset, legend { min-width: 0; }
+
+/* fonts */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/4fccc09d7798.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/58273bf00d86.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/b13f33b5f39b.woff2") format("woff2");
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/f398cbae92ef.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/e9bf323caf19.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/4f26e91c1055.woff2") format("woff2");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/4fccc09d7798.woff2") format("woff2");
+  unicode-range: U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/58273bf00d86.woff2") format("woff2");
+  unicode-range: U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/b13f33b5f39b.woff2") format("woff2");
+  unicode-range: U+2000-2001,U+2004-2008,U+200A,U+23B8-23BD,U+2500-259F;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/f398cbae92ef.woff2") format("woff2");
+  unicode-range: U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/e9bf323caf19.woff2") format("woff2");
+  unicode-range: U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/4f26e91c1055.woff2") format("woff2");
+  unicode-range: U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/1a79f0aa2790.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/4cb50ded6e20.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/6be5388c1edf.woff2") format("woff2");
+  unicode-range: U+1F00-1FFF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/d7fa72e3cc3d.woff2") format("woff2");
+  unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/97de26a4ad7c.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/ff2f2129806a.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/634cc70a76c1.woff2") format("woff2");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/1a79f0aa2790.woff2") format("woff2");
+  unicode-range: U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/4cb50ded6e20.woff2") format("woff2");
+  unicode-range: U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/6be5388c1edf.woff2") format("woff2");
+  unicode-range: U+1F??;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/d7fa72e3cc3d.woff2") format("woff2");
+  unicode-range: U+370-377,U+37A-37F,U+384-38A,U+38C,U+38E-3A1,U+3A3-3FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/97de26a4ad7c.woff2") format("woff2");
+  unicode-range: U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/ff2f2129806a.woff2") format("woff2");
+  unicode-range: U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/rasio/fonts/634cc70a76c1.woff2") format("woff2");
+  unicode-range: U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+html, body { overflow-x: clip; }
+}
+
+/* Keep native widgets and scrollbars in the selected theme. */
+html { color-scheme: dark; background-color: var(--background); }
+body { color: var(--foreground); background-color: var(--background); scrollbar-color: #454b55 var(--background); }
+:root[data-theme="light"] body { scrollbar-color: #8491a3 var(--background); }
+body :where(.overflow-y-scroll, .overflow-y-auto, .overflow-auto) { scrollbar-width: thin; }
+html:has(.mobile-nav-drawer[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav-drawer[open] { animation: mobile-nav-in 180ms ease-out; }
+  @keyframes mobile-nav-in { from { transform: translateX(100%); } }
+}
+
+@layer components {
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--color-002);
+  }
+  @media (hover: hover) {
+    .theme-toggle:hover { background-color: var(--header-hover); }
+  }
+}
+
+/* Markets numbers its captured tokens independently from the trading routes. */
+:root[data-theme="light"] .markets-page {
+  --color-001: #344154;
+  --color-002: #bf2929;
+  --color-003: #f6f8fb;
+  --color-004: #edf1f6;
+  --color-005: #087a44;
+  --color-006: #935300;
+  --accent: #f1f7ff;
+}
+:root[data-theme="light"] .markets-page :is([data-rasio-id="style-div"], [data-rasio-id="style-div-2"]) {
+  background-image: linear-gradient(to left, var(--background) 40%, transparent);
+}
+:root[data-theme="light"] input::placeholder { color: var(--muted-foreground); }
+
+/* ponytail: preserve the captured dark chart pixels, including axes/candles, until light stills exist. */
+.trading-page [id^="tradingview_"] > picture { background-color: #020203; }
+
+:root[data-theme="light"] .trading-order-panel :is(button.bg-accent, a.bg-accent, a.bg-color-004) { color: #fff; }
+:root[data-theme="light"] .trading-order-panel a.bg-accent:hover { background-color: color-mix(in srgb, var(--accent) 90%, black); }
+:root[data-theme="light"] .trading-order-panel a.bg-color-004:hover { background-color: color-mix(in srgb, var(--color-004) 90%, black); }
+
+/* Retone the capture's literal white hover ink on the now-light trade surfaces. */
+:root[data-theme="light"] .trading-page :is(
+  [data-rasio-id="style-div-44"], [data-rasio-id="style-div-45"], [data-rasio-id="style-span-6"],
+  [data-rasio-id="style-div-37"], [data-rasio-id="style-svg-8"], [data-rasio-id="style-sort-3"],
+  [data-rasio-id="style-div-26"], [data-rasio-id="style-span-7"], [data-rasio-id="style-section"],
+  [data-rasio-id="style-div-46"], [data-rasio-id="style-sort-4"], [data-rasio-id="style-p-4"],
+  [data-rasio-id="style-td"], [data-rasio-id="style-svg-9"], [data-rasio-id="style-span"],
+  [data-rasio-id="style-div-75"], [data-rasio-id="style-button-17"],
+  [data-rasio-id="style-ambil-cuplikan"], [data-rasio-id="style-div-60"], [data-rasio-id="style-div-61"],
+  [data-rasio-id="style-svg-12"], [data-rasio-id="style-link-2"], [data-rasio-id="style-div-64"],
+  [data-rasio-id="style-radix-r-b3-trigger-trading-fees"], [data-rasio-id="style-button-19"]
+):hover {
+  color: var(--foreground);
+  outline-color: currentColor;
+  text-decoration-color: currentColor;
+}
+:root[data-theme="light"] .trading-page :is(
+  [data-rasio-id="style-label"], [data-rasio-id="style-div-27"], [data-rasio-id="style-link-3"],
+  [data-rasio-id="style-div-62"], [data-rasio-id="style-div-63"], [data-rasio-id="style-link-4"]
+):hover {
+  color: #064fae;
+  background-color: var(--color-009);
+}
+body :where(a, button, summary, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animation-name:scroll"] { animation-play-state: paused !important; }
+}
+
+.trading-page :is(.trading-order-panel, .trading-book, .book-levels) { font-variant-numeric: tabular-nums; }
+
+/* Rasio captured depth overlays mid-animation. Keep each fill in its own row. */
+.book-levels > button {
+  flex: 0 0 18px;
+  height: 18px;
+  isolation: isolate;
+  overflow: clip;
+}
+.book-levels > button > :last-child {
+  inset-block: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .book-levels > button:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: rgb(41 45 56 / 49%);
+  }
+  :root[data-theme="light"] .book-levels > button:hover::after { background-color: var(--header-hover); }
+}
+.trade-feed { scrollbar-width: none; }
+.trade-feed > div, .trade-feed > div > div { min-width: 0; }
+.book-levels > button > :nth-child(-n+3) { min-width: 0; }
+
+@media (width >= 1025px) {
+  .trading-page {
+    --trade-order-form-width: 320px;
+    --trade-order-book-width: 280px;
+  }
+  .trading-page .trading-order-panel { flex: 0 0 var(--trade-order-form-width); }
+  .trading-page .trading-book { width: var(--trade-order-book-width); }
+}
+@media (1025px <= width < 1280px) {
+  .trading-page {
+    --trade-order-form-width: 300px;
+    --trade-order-book-width: 240px;
+  }
+}

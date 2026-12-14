@@ -1,0 +1,21 @@
+# Include at http scope. Replace host and all three certificate/export paths.
+limit_req_zone $binary_remote_addr zone=muani_market:10m rate=20r/s;
+limit_req_zone $binary_remote_addr zone=muani_login:10m rate=6r/m;
+limit_req_zone $server_name zone=muani_login_total:1m rate=30r/m;
+limit_req_zone $binary_remote_addr zone=muani_member:10m rate=20r/s;
+limit_conn_zone $binary_remote_addr zone=muani_streams:10m;
+
+server {
+    listen 443 ssl;
+    server_name exchange.example.org;
+    ssl_certificate /path/to/fullchain.pem;
+    ssl_certificate_key /path/to/privkey.pem;
+    root /path/to/muani-web/out;
+
+    include /etc/nginx/muani-member-api.locations.conf;
+    include /etc/nginx/muani-live-market.locations.conf;
+    location ~ ^/(?:uc|exchange|market|swap|otc|eureka|monitor|actuator|rpc|admin|agent)(?:/|$) { return 404; }
+    location ~ /\. { return 404; }
+    location = / { return 307 /pro/id/markets$is_args$args; }
+    location / { try_files $uri $uri.html =404; }
+}

@@ -1,0 +1,25 @@
+type OneClass = { className?: string };
+type TwoClasses = OneClass & { className2?: string };
+type ThreeClasses = TwoClasses & { className3?: string };
+
+export type FeatureCardStyles = OneClass;
+export type FeatureCard2Styles = OneClass;
+export type Logo2Styles = OneClass;
+export type Logo4Styles = OneClass;
+export type MediaTileStyles = OneClass;
+export type TextLinkStyles = OneClass;
+export type TileStyles = OneClass;
+export type Tile2Styles = OneClass;
+export type Tile3Styles = ThreeClasses;
+export type Tile4Styles = OneClass;
+export type Tile5Styles = TwoClasses;
+export type Tile6Styles = TwoClasses;
+export type Tile7Styles = OneClass;
+export type Tile8Styles = OneClass;
+export type Tile9Styles = ThreeClasses;
+export type Tile10Styles = TwoClasses;
+export type Tile12Styles = OneClass;
+export type Tile13Styles = TwoClasses;
+export type Tile14Styles = TwoClasses;
+export type Tile15Styles = OneClass;
+export type Tile16Styles = OneClass;

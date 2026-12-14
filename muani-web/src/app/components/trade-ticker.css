@@ -1,0 +1,20 @@
+.trade-ticker { display: flex; height: 24px; background: var(--color-006); font: 600 12px/16px var(--font-body), sans-serif; font-variant-numeric: tabular-nums; }
+.trade-ticker-scroll { flex: 1; min-width: 0; overflow: hidden; }
+.trade-ticker-track, .trade-ticker-cycle { display: flex; width: max-content; }
+.trade-ticker-track { animation: trade-ticker-slide 180s linear infinite; }
+.trade-ticker-cycle a { display: flex; gap: 4px; align-items: center; justify-content: center; min-width: 175px; height: 24px; padding: 0 14px; white-space: nowrap; }
+.trade-ticker-cycle a + a { box-shadow: inset 1px 0 var(--border); }
+.trade-ticker-cycle a:hover { background: var(--header-hover); }
+.trade-ticker > button { display: grid; place-items: center; width: 28px; color: var(--muted-foreground); border-inline-start: 1px solid var(--border); }
+.trade-ticker :is(a, button):focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.trade-ticker[data-paused] .trade-ticker-track, .trade-ticker-scroll:is(:hover, :focus-within) .trade-ticker-track { animation-play-state: paused; }
+.trade-ticker-scroll:has(a:focus-visible) { overflow-x: auto; scrollbar-width: none; }
+.trade-ticker-scroll:has(a:focus-visible) .trade-ticker-track { animation: none; }
+.trade-ticker-scroll:has(a:focus-visible) .trade-ticker-cycle[aria-hidden] { display: none; }
+@media (max-width: 916px) { .trade-ticker { display: none; } }
+@keyframes trade-ticker-slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .trade-ticker-track { animation: none; }
+  .trade-ticker-scroll { overflow-x: auto; scrollbar-width: none; }
+  .trade-ticker-cycle[aria-hidden], .trade-ticker > button { display: none; }
+}
